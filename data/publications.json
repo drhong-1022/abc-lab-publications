@@ -1,6 +1,15 @@
 [
   {
     "year": 2026,
+    "date": "2026-12-01",
+    "title": "Polarity–rigidity coupling enables water-programmable transient adhesives with reprocessability and biodegradability",
+    "authors": "Y Choi, LH Seung, Y Lee, S Baik, Y Na, TH Hong, SM Ko, G Shin, JT Lee, H Kim*, S Lee*, SY Hwang*",
+    "journal": "Chemical Engineering Journal",
+    "volume_pages": "184842",
+    "doi": "10.1016/j.cej.2026.184842"
+  },
+  {
+    "year": 2026,
     "date": "2026-09-02",
     "title": "Decelerating in-situ polymerization kinetics for integrated quasi-solid-state lithium metal batteries",
     "authors": "JS Lee, TH Hong, S Song, YH Lee, DJ Kim, SY Kim, KC Kim*, JT Lee*",
