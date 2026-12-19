@@ -46,6 +46,7 @@
     "outlet": "Wiley Online Library",
     "tag": "",
     "image": "",
+    "hidden": true,
     "links": [
       {
         "label": "Wiley Online Library",
@@ -58,10 +59,14 @@
     "date": "2025-03-10",
     "display_date": "2025. 03",
     "title": "경희대, 리튬금속배터리 안정성·성능 높이는 PES 첨가제 개발",
-    "outlet": "Electronic Times (전자신문) · Electric Times (전기신문)",
+    "outlet": "JoongAng Ilbo (중앙일보) · Electronic Times (전자신문) · Electric Times (전기신문)",
     "tag": "Chemical Engineering Journal",
     "image": "img/media_2025_03.png",
     "links": [
+      {
+        "label": "중앙일보",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5mNXlScnFzNDhEcU9sMVZWZGszNGNoR19aa0hMdGk5Mm5fZGxyMXZLdU1FdzNyVUtUaHI5TXJxOEpnRElDRXpXb0c1UW9lMUZ0bk1lRW5n?oc=5"
+      },
       {
         "label": "전자신문",
         "url": "https://www.etnews.com/20250312000005"
@@ -74,7 +79,8 @@
     "dedup_keywords": [
       "리튬금속",
       "PES",
-      "이차전지 배터리 성능 향상"
+      "이차전지 배터리 성능 향상",
+      "충전 속도와 안정성"
     ]
   },
   {
@@ -85,6 +91,7 @@
     "outlet": "중앙일보",
     "tag": "",
     "image": "",
+    "hidden": true,
     "links": [
       {
         "label": "중앙일보",

@@ -33,6 +33,27 @@
       padding: 7px 12px;
       margin: 4px 0 18px 0;
       font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .edit-trigger {
+      font-size: 12px;
+      font-weight: 700;
+      color: #71717a;
+      background: transparent;
+      border: 1px solid #d4d4d8;
+      border-radius: 4px;
+      padding: 2px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .edit-trigger:hover {
+      color: #111111;
+      border-color: #111111;
+      background: #ffffff;
     }
     .author-mark {
       font-size: 0.78em;
@@ -40,9 +61,7 @@
       line-height: 0;
       margin-left: 1px;
     }
-    .year-header:first-child {
-      margin-top: 4px;
-    }
+    .year-header:first-child { margin-top: 4px; }
     .pub-item {
       padding: 10px 14px;
       margin-bottom: 10px;
@@ -95,7 +114,10 @@
   </style>
 </head>
 <body>
-<div class="pub-legend"><sup class="author-mark">†</sup> These authors contributed equally &nbsp;&nbsp;|&nbsp;&nbsp; <sup class="author-mark">*</sup> Corresponding author</div>
+<div class="pub-legend">
+  <span><sup class="author-mark">†</sup> These authors contributed equally &nbsp;&nbsp;|&nbsp;&nbsp; <sup class="author-mark">*</sup> Corresponding author</span>
+  <a class="edit-trigger" href="./admin.html#pubs" target="_blank" rel="noopener" title="Edit Publications">✎ Edit</a>
+</div>
 <h2 class="year-header">2026</h2>
 <div class="pub-item"><div class="pub-title">[22] Polarity–rigidity coupling enables water-programmable transient adhesives with reprocessability and biodegradability</div><div class="pub-authors">Y Choi, LH Seung, Y Lee, S Baik, Y Na, <strong>TH Hong</strong>, SM Ko, G Shin, JT Lee, H Kim<sup class="author-mark">*</sup>, S Lee<sup class="author-mark">*</sup>, SY Hwang<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Chemical Engineering Journal</em></strong>, 184842 (2026) <span class="badge badge-q1">IF: 12.5 | JCR Top 4.5% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1016/j.cej.2026.184842" target="_blank" rel="noopener">DOI ↗</a></div></div>
 <div class="pub-item"><div class="pub-title">[21] Decelerating in-situ polymerization kinetics for integrated quasi-solid-state lithium metal batteries</div><div class="pub-authors">JS Lee, <strong>TH Hong</strong>, S Song, YH Lee, DJ Kim, SY Kim, KC Kim<sup class="author-mark">*</sup>, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Chemical Engineering Journal</em></strong>, 181485 (2026) <span class="badge badge-q1">IF: 12.5 | JCR Top 4.5% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1016/j.cej.2026.181485" target="_blank" rel="noopener">DOI ↗</a></div></div>

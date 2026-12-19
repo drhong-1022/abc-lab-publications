@@ -617,6 +617,8 @@
     }
 
     updateAuthUI();
+    if (location.hash === "#media") switchTab("media");
+    else if (location.hash === "#metrics") switchTab("metrics");
     loadFromGithub();
   </script>
 </body>

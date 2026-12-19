@@ -134,6 +134,27 @@ function renderPublicationsHtml(pubs, metrics) {
       padding: 7px 12px;
       margin: 4px 0 18px 0;
       font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .edit-trigger {
+      font-size: 12px;
+      font-weight: 700;
+      color: #71717a;
+      background: transparent;
+      border: 1px solid #d4d4d8;
+      border-radius: 4px;
+      padding: 2px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .edit-trigger:hover {
+      color: #111111;
+      border-color: #111111;
+      background: #ffffff;
     }
     .author-mark {
       font-size: 0.78em;
@@ -194,7 +215,10 @@ function renderPublicationsHtml(pubs, metrics) {
   </style>
 </head>
 <body>
-<div class="pub-legend"><sup class="author-mark">†</sup> These authors contributed equally &nbsp;&nbsp;|&nbsp;&nbsp; <sup class="author-mark">*</sup> Corresponding author</div>
+<div class="pub-legend">
+  <span><sup class="author-mark">†</sup> These authors contributed equally &nbsp;&nbsp;|&nbsp;&nbsp; <sup class="author-mark">*</sup> Corresponding author</span>
+  <a class="edit-trigger" href="./admin.html#pubs" target="_blank" rel="noopener" title="Edit Publications">✎ Edit</a>
+</div>
 ${sections.join("\n")}
 </body>
 </html>
@@ -289,6 +313,27 @@ function renderMediaHtml(items) {
       padding: 7px 12px;
       margin: 4px 0 18px 0;
       font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .edit-trigger {
+      font-size: 12px;
+      font-weight: 700;
+      color: #71717a;
+      background: transparent;
+      border: 1px solid #d4d4d8;
+      border-radius: 4px;
+      padding: 2px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .edit-trigger:hover {
+      color: #111111;
+      border-color: #111111;
+      background: #ffffff;
     }
     .year-header {
       font-size: 22px;
@@ -314,22 +359,35 @@ function renderMediaHtml(items) {
       background: #f4f4f5;
     }
     .media-thumb {
-      flex: 0 0 184px;
-      width: 184px;
-      height: 118px;
+      flex: 0 0 220px;
+      width: 220px;
+      height: 136px;
       overflow: hidden;
       border-radius: 4px;
       border: 1px solid #e4e4e7;
-      background: #f4f4f5;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
     }
-    .media-thumb img {
+    .media-thumb a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+    }
+    .media-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
       display: block;
       transition: transform 0.2s ease;
     }
-    .media-item:hover .media-thumb img { transform: scale(1.03); }
+    .media-item:hover .media-thumb img { transform: scale(1.02); }
     .media-body { flex: 1 1 auto; min-width: 0; }
     .media-meta {
       font-size: 13px;
@@ -378,7 +436,10 @@ function renderMediaHtml(items) {
   </style>
 </head>
 <body>
-<div class="media-note">Press coverage &amp; university news featuring ABC LAB — automatically synced daily with Google News.</div>
+<div class="media-note">
+  <span>Press coverage &amp; university news featuring ABC LAB — automatically synced daily with Google News.</span>
+  <a class="edit-trigger" href="./admin.html#media" target="_blank" rel="noopener" title="Edit Media">✎ Edit</a>
+</div>
 ${sections.join("\n")}
 </body>
 </html>
