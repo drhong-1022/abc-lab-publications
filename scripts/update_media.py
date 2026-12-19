@@ -378,7 +378,7 @@ def render_html(items: list[dict]) -> str:
   </style>
 </head>
 <body>
-<div class="media-note">Press coverage &amp; university news featuring ABC LAB — automatically synced daily with Google News.</div>
+<div class="media-note">Press coverage &amp; university news featuring ABC LAB.</div>
 {body_content}
 </body>
 </html>

@@ -391,7 +391,7 @@ function renderMediaHtml(items) {
   </style>
 </head>
 <body>
-<div class="media-note">Press coverage &amp; university news featuring ABC LAB — automatically synced daily with Google News.</div>
+<div class="media-note">Press coverage &amp; university news featuring ABC LAB.</div>
 ${sections.join("\n")}
 </body>
 </html>
