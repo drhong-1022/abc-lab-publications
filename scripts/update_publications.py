@@ -131,15 +131,16 @@ def bold_pi(authors_html: str) -> str:
 
 
 def render_html(pubs: list[dict], metrics: dict[str, dict]) -> str:
+    visible_pubs = [p for p in pubs if not p.get("hidden")]
     metrics_lc = {k.lower(): v for k, v in metrics.items()}
     grouped: dict[int, list[dict]] = {}
-    for p in pubs:
+    for p in visible_pubs:
         y = int(p.get("year", 2026))
         grouped.setdefault(y, []).append(p)
 
     years = sorted(grouped.keys(), reverse=True)
     sections = []
-    idx = len(pubs)
+    idx = len(visible_pubs)
     for y in years:
         items_html = []
         for p in grouped[y]:

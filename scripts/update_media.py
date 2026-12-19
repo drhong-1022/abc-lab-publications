@@ -164,8 +164,9 @@ def is_duplicate(candidate: dict, existing_items: list[dict]) -> bool:
 
 
 def render_html(items: list[dict]) -> str:
+    visible_items = [it for it in items if not it.get("hidden")]
     grouped: dict[int, list[dict]] = {}
-    for it in items:
+    for it in visible_items:
         y = int(it.get("year", 2026))
         grouped.setdefault(y, []).append(it)
 
