@@ -211,27 +211,6 @@ def render_html(pubs: list[dict], metrics: dict[str, dict]) -> str:
       padding: 7px 12px;
       margin: 4px 0 18px 0;
       font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }}
-    .edit-trigger {{
-      font-size: 12px;
-      font-weight: 700;
-      color: #71717a;
-      background: transparent;
-      border: 1px solid #d4d4d8;
-      border-radius: 4px;
-      padding: 2px 8px;
-      cursor: pointer;
-      white-space: nowrap;
-      text-decoration: none;
-    }}
-    .edit-trigger:hover {{
-      color: #111111;
-      border-color: #111111;
-      background: #ffffff;
     }}
     .author-mark {{
       font-size: 0.78em;
@@ -294,10 +273,7 @@ def render_html(pubs: list[dict], metrics: dict[str, dict]) -> str:
   </style>
 </head>
 <body>
-<div class="pub-legend">
-  <span><sup class="author-mark">†</sup> These authors contributed equally &nbsp;&nbsp;|&nbsp;&nbsp; <sup class="author-mark">*</sup> Corresponding author</span>
-  <a class="edit-trigger" href="./admin.html#pubs" target="_blank" rel="noopener" title="Edit Publications">✎ Edit</a>
-</div>
+<div class="pub-legend"><sup class="author-mark">†</sup> These authors contributed equally &nbsp;&nbsp;|&nbsp;&nbsp; <sup class="author-mark">*</sup> Corresponding author</div>
 {body_content}
 </body>
 </html>

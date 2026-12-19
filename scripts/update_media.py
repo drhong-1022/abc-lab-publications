@@ -253,27 +253,6 @@ def render_html(items: list[dict]) -> str:
       padding: 7px 12px;
       margin: 4px 0 18px 0;
       font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }}
-    .edit-trigger {{
-      font-size: 12px;
-      font-weight: 700;
-      color: #71717a;
-      background: transparent;
-      border: 1px solid #d4d4d8;
-      border-radius: 4px;
-      padding: 2px 8px;
-      cursor: pointer;
-      white-space: nowrap;
-      text-decoration: none;
-    }}
-    .edit-trigger:hover {{
-      color: #111111;
-      border-color: #111111;
-      background: #ffffff;
     }}
     .year-header {{
       font-size: 22px;
@@ -399,10 +378,7 @@ def render_html(items: list[dict]) -> str:
   </style>
 </head>
 <body>
-<div class="media-note">
-  <span>Press coverage &amp; university news featuring ABC LAB — automatically synced daily with Google News.</span>
-  <a class="edit-trigger" href="./admin.html#media" target="_blank" rel="noopener" title="Edit Media">✎ Edit</a>
-</div>
+<div class="media-note">Press coverage &amp; university news featuring ABC LAB — automatically synced daily with Google News.</div>
 {body_content}
 </body>
 </html>
