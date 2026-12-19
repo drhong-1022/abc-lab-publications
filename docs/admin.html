@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABC LAB — 온라인 논문 & 보도자료 편집기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f8f9; --card: #ffffff; --ink: #111111; --muted: #52525b;
+      --border: #e4e4e7; --danger: #dc2626; --ok: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Segoe UI', sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.5;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: #111111; color: #ffffff; padding: 14px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 900; }
+    .status-pill {
+      font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: #27272a; color: #e4e4e7;
+    }
+    .status-pill.ok { background: #16a34a; color: #ffffff; }
+    .status-pill.warn { background: #f59e0b; color: #111111; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, .btn {
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      padding: 8px 14px; border-radius: 6px; border: 1px solid transparent;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: #111111; color: #ffffff; }
+    .btn-publish { background: #ffffff; color: #111111; }
+    .btn-ghost-dark { background: #27272a; color: #ffffff; border-color: #3f3f46; }
+    .btn-outline { background: #ffffff; color: #111111; border-color: #d4d4d8; }
+    .btn-danger { background: #fff1f2; color: var(--danger); border-color: #fecdd3; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    main { max-width: 1120px; margin: 22px auto 60px; padding: 0 20px; }
+    .auth-box {
+      background: #ffffff; border: 1px solid var(--border); border-left: 4px solid #111111;
+      border-radius: 6px; padding: 14px 16px; margin-bottom: 18px;
+    }
+    .auth-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    .auth-row input {
+      flex: 1; min-width: 240px; padding: 8px 10px; border: 1px solid #d4d4d8; border-radius: 6px;
+      font-family: monospace; font-size: 13px;
+    }
+    .tabs { display: flex; gap: 8px; border-bottom: 2px solid var(--border); margin-bottom: 18px; }
+    .tab {
+      background: transparent; color: var(--muted); border: none; border-bottom: 3px solid transparent;
+      border-radius: 0; padding: 10px 18px; font-size: 14.5px; font-weight: 700; margin-bottom: -2px;
+    }
+    .tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .toolbar-left { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; flex: 1; }
+    .search-input {
+      padding: 8px 12px; border: 1px solid #d4d4d8; border-radius: 6px; font-size: 13.5px;
+      width: 280px; max-width: 100%; background: #ffffff;
+    }
+    .toggle-label { font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .card-list { display: flex; flex-direction: column; gap: 10px; }
+    .item-card {
+      background: var(--card); border: 1px solid var(--border); border-left: 4px solid #111111;
+      border-radius: 6px; padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start; justify-content: space-between;
+    }
+    .item-card.is-hidden { opacity: 0.62; border-left-color: #a1a1aa; background: #f4f4f5; }
+    .item-thumb {
+      width: 120px; height: 78px; flex: 0 0 120px; border-radius: 4px; overflow: hidden;
+      border: 1px solid var(--border); background: #f4f4f5;
+    }
+    .item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .item-main { flex: 1; min-width: 0; }
+    .item-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; word-break: keep-all; }
+    .item-sub { font-size: 13px; color: var(--muted); margin-bottom: 3px; }
+    .item-meta { font-size: 12.5px; color: #27272a; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+      background: #f4f4f5; border: 1px solid #d4d4d8; color: #18181b;
+    }
+    .badge-dark { background: #111111; color: #ffffff; border-color: #111111; }
+    .badge-hidden { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; }
+    .metrics-table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid var(--border); }
+    .metrics-table th, .metrics-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+    .metrics-table th { background: #f4f4f5; font-weight: 700; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none;
+      align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #ffffff; width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto;
+      border-radius: 10px; padding: 22px 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal h2 { margin: 0 0 16px; font-size: 18px; font-weight: 900; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 12.5px; font-weight: 700; color: #27272a; }
+    .form-group input, .form-group textarea {
+      font-family: inherit; font-size: 13.5px; padding: 8px 10px; border: 1px solid #d4d4d8; border-radius: 6px; width: 100%;
+    }
+    .form-group textarea { min-height: 68px; resize: vertical; }
+    .hint { font-size: 11.5px; color: var(--muted); }
+    .link-row { display: grid; grid-template-columns: 1fr 2fr auto; gap: 8px; margin-bottom: 8px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; background: #111111; color: #ffffff;
+      padding: 12px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 100; display: none; max-width: 440px; white-space: pre-wrap;
+    }
+    .toast.show { display: block; }
+    .toast.error { background: #b91c1c; }
+    .toast.ok { background: #15803d; }
+    @media (max-width: 680px) {
+      .item-card { flex-direction: column; }
+      .form-grid, .link-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>ABC LAB 온라인 편집기</h1>
+      <span id="authPill" class="status-pill warn">GitHub 토큰 미설정 (읽기 전용)</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn-ghost-dark" onclick="loadFromGithub()">↻ 최신 불러오기</button>
+      <a class="btn btn-ghost-dark" href="./index.html" target="_blank">논문 페이지 ↗</a>
+      <a class="btn btn-ghost-dark" href="./media.html" target="_blank">보도자료 페이지 ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="auth-box">
+      <div style="font-size:13.5px;">
+        <strong>GitHub 편집 권한 연결 (최초 1회):</strong>
+        저장소(<code>drhong-1022/abc-lab-publications</code>)의 <strong>Contents: Read and write</strong> 권한이 있는 GitHub 토큰을 입력하면,
+        어떤 PC/브라우저에서도 논문·보도자료를 직접 수정하고 즉시 홈페이지에 반영할 수 있습니다. (토큰은 현재 브라우저에만 저장됩니다.)
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" style="color:#111; font-weight:700; margin-left:6px;">토큰 발급하기 ↗</a>
+      </div>
+      <div class="auth-row">
+        <input type="password" id="tokenInput" placeholder="github_pat_... 또는 ghp_...">
+        <button class="btn-primary" onclick="saveToken()">토큰 저장 & 연결</button>
+        <button class="btn-outline" onclick="clearToken()">연결 해제</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="pubs" onclick="switchTab('pubs')">논문 Publications (<span id="countPubs">0</span>)</button>
+      <button class="tab" data-tab="media" onclick="switchTab('media')">보도자료 Press Release (<span id="countMedia">0</span>)</button>
+      <button class="tab" data-tab="metrics" onclick="switchTab('metrics')">저널 지표 IF / JCR (<span id="countMetrics">0</span>)</button>
+    </div>
+
+    <section id="tab-pubs">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input class="search-input" id="searchPubs" placeholder="제목, 저자, 저널, 연도 검색..." oninput="renderPubs()">
+          <label class="toggle-label"><input type="checkbox" id="showHiddenPubs" onchange="renderPubs()"> 숨긴 항목 보기</label>
+        </div>
+        <button class="btn-primary" onclick="openPubModal(-1)">+ 새 논문 추가</button>
+      </div>
+      <div id="pubsList" class="card-list"></div>
+    </section>
+
+    <section id="tab-media" style="display:none;">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input class="search-input" id="searchMedia" placeholder="제목, 언론사, 태그, 연도 검색..." oninput="renderMedia()">
+          <label class="toggle-label"><input type="checkbox" id="showHiddenMedia" onchange="renderMedia()"> 숨긴 항목 보기</label>
+        </div>
+        <button class="btn-primary" onclick="openMediaModal(-1)">+ 새 보도자료 추가</button>
+      </div>
+      <div id="mediaList" class="card-list"></div>
+    </section>
+
+    <section id="tab-metrics" style="display:none;">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input class="search-input" id="searchMetrics" placeholder="저널명 검색..." oninput="renderMetrics()">
+        </div>
+        <button class="btn-primary" onclick="openMetricModal('')">+ 저널 지표 추가</button>
+      </div>
+      <table class="metrics-table">
+        <thead><tr><th>저널명</th><th>Impact Factor (IF)</th><th>JCR 랭킹</th><th style="width:150px;">작업</th></tr></thead>
+        <tbody id="metricsBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="pubModal">
+    <div class="modal">
+      <h2 id="pubModalTitle">논문 수정</h2>
+      <div class="form-grid">
+        <div class="form-group"><label>연도 (Year)</label><input type="number" id="pubYear"></div>
+        <div class="form-group"><label>출판일 (YYYY-MM-DD)</label><input type="text" id="pubDate" placeholder="2026-05-15"></div>
+        <div class="form-group full"><label>논문 제목 (Title)</label><textarea id="pubTitle"></textarea></div>
+        <div class="form-group full">
+          <label>저자 (Authors)</label><textarea id="pubAuthors"></textarea>
+          <span class="hint">공동 1저자: <code>†</code>, 교신저자: <code>*</code></span>
+        </div>
+        <div class="form-group"><label>저널명 (Journal)</label><input type="text" id="pubJournal" list="journalDatalist"><datalist id="journalDatalist"></datalist></div>
+        <div class="form-group"><label>권 / 페이지</label><input type="text" id="pubVolume"></div>
+        <div class="form-group full"><label>DOI</label><input type="text" id="pubDoi" placeholder="10.1016/..."></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="closeModal('pubModal')">취소</button>
+        <button class="btn-primary" onclick="savePubModal()">저장 및 홈페이지 반영</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="mediaModal">
+    <div class="modal">
+      <h2 id="mediaModalTitle">보도자료 수정</h2>
+      <div class="form-grid">
+        <div class="form-group"><label>연도 (Year)</label><input type="number" id="mediaYear"></div>
+        <div class="form-group"><label>정렬용 날짜 (YYYY-MM-DD)</label><input type="text" id="mediaDate"></div>
+        <div class="form-group"><label>표시 날짜</label><input type="text" id="mediaDisplayDate" placeholder="2026. 09"></div>
+        <div class="form-group"><label>태그 / 배지 (선택)</label><input type="text" id="mediaTag"></div>
+        <div class="form-group full"><label>기사 제목</label><textarea id="mediaTitle"></textarea></div>
+        <div class="form-group full"><label>언론사 / 출처</label><input type="text" id="mediaOutlet"></div>
+        <div class="form-group full"><label>썸네일 이미지 경로 또는 URL</label><input type="text" id="mediaImage" placeholder="img/media_2026_09.jpg 또는 https://..."></div>
+        <div class="form-group full">
+          <label>기사 링크 목록</label>
+          <div id="mediaLinksContainer"></div>
+          <button type="button" class="btn-outline btn-sm" style="align-self:flex-start;" onclick="addLinkRow('', '')">+ 링크 추가</button>
+        </div>
+        <div class="form-group full"><label>중복 방지 키워드 (쉼표 구분)</label><input type="text" id="mediaKeywords"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="closeModal('mediaModal')">취소</button>
+        <button class="btn-primary" onclick="saveMediaModal()">저장 및 홈페이지 반영</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="metricModal">
+    <div class="modal" style="max-width:480px;">
+      <h2 id="metricModalTitle">저널 지표 수정</h2>
+      <div class="form-group"><label>저널명</label><input type="text" id="metricJournal"></div>
+      <div class="form-group"><label>Impact Factor (IF)</label><input type="text" id="metricIf"></div>
+      <div class="form-group"><label>JCR 랭킹</label><input type="text" id="metricJcr"></div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="closeModal('metricModal')">취소</button>
+        <button class="btn-primary" onclick="saveMetricModal()">저장 및 홈페이지 반영</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const OWNER = "drhong-1022";
+    const REPO = "abc-lab-publications";
+    const BRANCH = "main";
+    const TOKEN_KEY = "abc_lab_gh_token";
+
+    let state = { publications: [], media: [], metrics: {} };
+    let shas = { pubs: "", media: "", metrics: "" };
+    let editingPubIdx = -1, editingMediaIdx = -1, editingMetricKey = "";
+
+    function getToken() { return localStorage.getItem(TOKEN_KEY) || ""; }
+    function esc(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function showToast(msg, type = "") {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.className = "toast show " + type;
+      clearTimeout(el._t); el._t = setTimeout(() => el.className = "toast", 4500);
+    }
+    function b64DecodeUtf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ""));
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+    function b64EncodeUtf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    function updateAuthUI() {
+      const tok = getToken();
+      const pill = document.getElementById("authPill");
+      document.getElementById("tokenInput").value = tok ? "••••••••••••••••" : "";
+      if (tok) {
+        pill.textContent = "GitHub 편집 권한 연결됨";
+        pill.className = "status-pill ok";
+      } else {
+        pill.textContent = "GitHub 토큰 미설정 (읽기 전용)";
+        pill.className = "status-pill warn";
+      }
+    }
+
+    function saveToken() {
+      const v = document.getElementById("tokenInput").value.trim();
+      if (!v || v.startsWith("••")) { showToast("새 토큰을 입력하세요.", "error"); return; }
+      localStorage.setItem(TOKEN_KEY, v);
+      updateAuthUI();
+      loadFromGithub();
+      showToast("토큰이 저장되었습니다.", "ok");
+    }
+
+    function clearToken() {
+      localStorage.removeItem(TOKEN_KEY);
+      updateAuthUI();
+      showToast("토큰 연결이 해제되었습니다.");
+    }
+
+    async function ghFetch(path, opts = {}) {
+      const headers = { Accept: "application/vnd.github+json" };
+      const tok = getToken();
+      if (tok) headers.Authorization = `Bearer ${tok}`;
+      if (opts.body) headers["Content-Type"] = "application/json";
+      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}?ref=${BRANCH}&_=${Date.now()}`, {
+        ...opts, headers
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || `GitHub API 오류 (${res.status})`);
+      return data;
+    }
+
+    async function ghPut(path, contentObj, sha, message) {
+      if (!getToken()) throw new Error("상단에 GitHub 토큰을 먼저 연결해 주세요.");
+      const headers = {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${getToken()}`,
+        "Content-Type": "application/json",
+      };
+      const body = JSON.stringify({
+        message,
+        branch: BRANCH,
+        sha,
+        content: b64EncodeUtf8(JSON.stringify(contentObj, null, 2) + "\n"),
+      });
+      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`, {
+        method: "PUT", headers, body
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || `저장 실패 (${res.status})`);
+      return data.content.sha;
+    }
+
+    function sortByDateDesc(list) {
+      return [...list].sort((a, b) => (Number(b.year||0) - Number(a.year||0)) || String(b.date||"").localeCompare(String(a.date||"")));
+    }
+
+    async function loadFromGithub() {
+      try {
+        const [p, m, mt] = await Promise.all([
+          ghFetch("data/publications.json"),
+          ghFetch("data/media.json"),
+          ghFetch("data/journal_metrics.json"),
+        ]);
+        shas.pubs = p.sha; shas.media = m.sha; shas.metrics = mt.sha;
+        state.publications = JSON.parse(b64DecodeUtf8(p.content));
+        state.media = JSON.parse(b64DecodeUtf8(m.content));
+        state.metrics = JSON.parse(b64DecodeUtf8(mt.content));
+        renderAll();
+      } catch (err) {
+        showToast("불러오기 실패: " + err.message, "error");
+      }
+    }
+
+    function renderAll() {
+      document.getElementById("countPubs").textContent = state.publications.filter(p => !p.hidden).length;
+      document.getElementById("countMedia").textContent = state.media.filter(m => !m.hidden).length;
+      document.getElementById("countMetrics").textContent = Object.keys(state.metrics || {}).length;
+      document.getElementById("journalDatalist").innerHTML = Object.keys(state.metrics || {}).sort().map(k => `<option value="${esc(k)}">`).join("");
+      renderPubs(); renderMedia(); renderMetrics();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.getElementById("tab-pubs").style.display = tab === "pubs" ? "" : "none";
+      document.getElementById("tab-media").style.display = tab === "media" ? "" : "none";
+      document.getElementById("tab-metrics").style.display = tab === "metrics" ? "" : "none";
+    }
+
+    function renderPubs() {
+      const q = document.getElementById("searchPubs").value.trim().toLowerCase();
+      const showHidden = document.getElementById("showHiddenPubs").checked;
+      const rows = state.publications.map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => showHidden || !p.hidden)
+        .filter(({ p }) => !q || `${p.title} ${p.authors} ${p.journal} ${p.year} ${p.doi}`.toLowerCase().includes(q));
+      document.getElementById("pubsList").innerHTML = rows.map(({ p, idx }) => `
+        <div class="item-card ${p.hidden ? "is-hidden" : ""}">
+          <div class="item-main">
+            <div class="item-title">${p.hidden ? '<span class="badge badge-hidden">숨김</span> ' : ''}${esc(p.title)}</div>
+            <div class="item-sub">${esc(p.authors)}</div>
+            <div class="item-meta">
+              <span class="badge badge-dark">${esc(p.year)}</span>
+              <strong>${esc(p.journal)}</strong>
+              ${p.volume_pages ? `<span>${esc(p.volume_pages)}</span>` : ""}
+              ${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" style="color:#111;font-weight:700;">DOI ↗</a>` : ""}
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="btn-outline btn-sm" onclick="openPubModal(${idx})">수정</button>
+            <button class="btn-outline btn-sm" onclick="toggleHidePub(${idx})">${p.hidden ? "복원" : "숨김"}</button>
+            <button class="btn-danger btn-sm" onclick="deletePub(${idx})">삭제</button>
+          </div>
+        </div>`).join("") || `<div style="color:#71717a;padding:24px;text-align:center;">표시할 논문이 없습니다.</div>`;
+    }
+
+    function renderMedia() {
+      const q = document.getElementById("searchMedia").value.trim().toLowerCase();
+      const showHidden = document.getElementById("showHiddenMedia").checked;
+      const rows = state.media.map((m, idx) => ({ m, idx }))
+        .filter(({ m }) => showHidden || !m.hidden)
+        .filter(({ m }) => !q || `${m.title} ${m.outlet} ${m.tag} ${m.year}`.toLowerCase().includes(q));
+      document.getElementById("mediaList").innerHTML = rows.map(({ m, idx }) => `
+        <div class="item-card ${m.hidden ? "is-hidden" : ""}">
+          ${m.image ? `<div class="item-thumb"><img src="${esc(m.image)}" alt="" onerror="this.parentElement.style.display='none'"></div>` : ""}
+          <div class="item-main">
+            <div class="item-meta" style="margin-bottom:4px;">
+              ${m.hidden ? '<span class="badge badge-hidden">숨김</span>' : ''}
+              <span class="badge badge-dark">${esc(m.display_date || m.year)}</span>
+              <span>${esc(m.outlet)}</span>
+              ${m.tag ? `<span class="badge">${esc(m.tag)}</span>` : ""}
+            </div>
+            <div class="item-title">${esc(m.title)}</div>
+            <div class="item-meta">${(m.links||[]).map(l => `<a href="${esc(l.url)}" target="_blank" style="color:#111;font-weight:700;">${esc(l.label||"기사")} ↗</a>`).join(" · ")}</div>
+          </div>
+          <div class="item-actions">
+            <button class="btn-outline btn-sm" onclick="openMediaModal(${idx})">수정</button>
+            <button class="btn-outline btn-sm" onclick="toggleHideMedia(${idx})">${m.hidden ? "복원" : "숨김"}</button>
+            <button class="btn-danger btn-sm" onclick="deleteMedia(${idx})">삭제</button>
+          </div>
+        </div>`).join("") || `<div style="color:#71717a;padding:24px;text-align:center;">표시할 보도자료가 없습니다.</div>`;
+    }
+
+    function renderMetrics() {
+      const q = document.getElementById("searchMetrics").value.trim().toLowerCase();
+      document.getElementById("metricsBody").innerHTML = Object.entries(state.metrics || {})
+        .filter(([k]) => !q || k.toLowerCase().includes(q))
+        .sort((a,b) => a[0].localeCompare(b[0]))
+        .map(([k,v]) => `<tr><td><strong>${esc(k)}</strong></td><td>${esc(v.if||"")}</td><td>${esc(v.jcr||"")}</td>
+          <td><button class="btn-outline btn-sm" onclick="openMetricModal('${esc(k).replace(/'/g,"\\'")}')">수정</button>
+          <button class="btn-danger btn-sm" onclick="deleteMetric('${esc(k).replace(/'/g,"\\'")}')">삭제</button></td></tr>`).join("");
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function openPubModal(idx) {
+      editingPubIdx = idx;
+      const p = idx >= 0 ? state.publications[idx] : { year: new Date().getFullYear(), date: new Date().toISOString().slice(0,10), title:"", authors:"", journal:"", volume_pages:"", doi:"" };
+      document.getElementById("pubModalTitle").textContent = idx >= 0 ? "논문 수정" : "새 논문 추가";
+      document.getElementById("pubYear").value = p.year || "";
+      document.getElementById("pubDate").value = p.date || "";
+      document.getElementById("pubTitle").value = p.title || "";
+      document.getElementById("pubAuthors").value = p.authors || "";
+      document.getElementById("pubJournal").value = p.journal || "";
+      document.getElementById("pubVolume").value = p.volume_pages || "";
+      document.getElementById("pubDoi").value = p.doi || "";
+      document.getElementById("pubModal").classList.add("open");
+    }
+
+    async function savePubs(next, msg) {
+      try {
+        const sorted = sortByDateDesc(next);
+        shas.pubs = await ghPut("data/publications.json", sorted, shas.pubs, "chore: update publications via web admin");
+        state.publications = sorted;
+        renderAll();
+        showToast(msg + " (약 1~2분 뒤 자동 반영)", "ok");
+      } catch (err) { showToast(err.message, "error"); }
+    }
+
+    async function savePubModal() {
+      const item = {
+        ...(editingPubIdx >= 0 ? state.publications[editingPubIdx] : {}),
+        year: Number(document.getElementById("pubYear").value) || new Date().getFullYear(),
+        date: document.getElementById("pubDate").value.trim(),
+        title: document.getElementById("pubTitle").value.trim(),
+        authors: document.getElementById("pubAuthors").value.trim(),
+        journal: document.getElementById("pubJournal").value.trim(),
+        volume_pages: document.getElementById("pubVolume").value.trim(),
+        doi: document.getElementById("pubDoi").value.trim().replace(/^https?:\/\/doi\.org\//i, ""),
+      };
+      if (!item.title) return showToast("제목을 입력하세요.", "error");
+      const next = [...state.publications];
+      if (editingPubIdx >= 0) next[editingPubIdx] = item; else next.unshift(item);
+      await savePubs(next, "논문이 저장되었습니다.");
+      closeModal("pubModal");
+    }
+
+    async function toggleHidePub(idx) {
+      const next = [...state.publications];
+      next[idx] = { ...next[idx], hidden: !next[idx].hidden };
+      if (!next[idx].hidden) delete next[idx].hidden;
+      await savePubs(next, next[idx].hidden ? "논문을 숨김 처리했습니다." : "논문을 복원했습니다.");
+    }
+
+    async function deletePub(idx) {
+      if (!confirm("완전히 삭제할까요? (자동 수집 항목은 '숨김'을 권장합니다)")) return;
+      await savePubs(state.publications.filter((_, i) => i !== idx), "논문을 삭제했습니다.");
+    }
+
+    function addLinkRow(label, url) {
+      const row = document.createElement("div");
+      row.className = "link-row";
+      row.innerHTML = `<input type="text" class="lk-label" placeholder="언론사명" value="${esc(label)}"><input type="text" class="lk-url" placeholder="https://..." value="${esc(url)}"><button type="button" class="btn-danger btn-sm" onclick="this.parentElement.remove()">삭제</button>`;
+      document.getElementById("mediaLinksContainer").appendChild(row);
+    }
+
+    function openMediaModal(idx) {
+      editingMediaIdx = idx;
+      const now = new Date();
+      const m = idx >= 0 ? state.media[idx] : { year: now.getFullYear(), date: now.toISOString().slice(0,10), display_date: `${now.getFullYear()}. ${String(now.getMonth()+1).padStart(2,"0")}`, title:"", outlet:"", tag:"", image:"", links:[{label:"",url:""}], dedup_keywords:[] };
+      document.getElementById("mediaModalTitle").textContent = idx >= 0 ? "보도자료 수정" : "새 보도자료 추가";
+      document.getElementById("mediaYear").value = m.year || "";
+      document.getElementById("mediaDate").value = m.date || "";
+      document.getElementById("mediaDisplayDate").value = m.display_date || "";
+      document.getElementById("mediaTag").value = m.tag || "";
+      document.getElementById("mediaTitle").value = m.title || "";
+      document.getElementById("mediaOutlet").value = m.outlet || "";
+      document.getElementById("mediaImage").value = m.image || "";
+      document.getElementById("mediaKeywords").value = (m.dedup_keywords || []).join(", ");
+      const wrap = document.getElementById("mediaLinksContainer"); wrap.innerHTML = "";
+      ((m.links && m.links.length) ? m.links : [{label:"",url:""}]).forEach(l => addLinkRow(l.label||"", l.url||""));
+      document.getElementById("mediaModal").classList.add("open");
+    }
+
+    async function saveMedia(next, msg) {
+      try {
+        const sorted = sortByDateDesc(next);
+        shas.media = await ghPut("data/media.json", sorted, shas.media, "chore: update media via web admin");
+        state.media = sorted;
+        renderAll();
+        showToast(msg + " (약 1~2분 뒤 자동 반영)", "ok");
+      } catch (err) { showToast(err.message, "error"); }
+    }
+
+    async function saveMediaModal() {
+      const links = Array.from(document.querySelectorAll("#mediaLinksContainer .link-row"))
+        .map(r => ({ label: r.querySelector(".lk-label").value.trim(), url: r.querySelector(".lk-url").value.trim() }))
+        .filter(l => l.url);
+      const kwRaw = document.getElementById("mediaKeywords").value.trim();
+      const dedup_keywords = kwRaw ? kwRaw.split(",").map(s => s.trim()).filter(Boolean) : [];
+      const item = {
+        ...(editingMediaIdx >= 0 ? state.media[editingMediaIdx] : {}),
+        year: Number(document.getElementById("mediaYear").value) || new Date().getFullYear(),
+        date: document.getElementById("mediaDate").value.trim(),
+        display_date: document.getElementById("mediaDisplayDate").value.trim(),
+        title: document.getElementById("mediaTitle").value.trim(),
+        outlet: document.getElementById("mediaOutlet").value.trim(),
+        tag: document.getElementById("mediaTag").value.trim(),
+        image: document.getElementById("mediaImage").value.trim(),
+        links,
+      };
+      if (dedup_keywords.length) item.dedup_keywords = dedup_keywords; else delete item.dedup_keywords;
+      if (!item.title) return showToast("기사 제목을 입력하세요.", "error");
+      const next = [...state.media];
+      if (editingMediaIdx >= 0) next[editingMediaIdx] = item; else next.unshift(item);
+      await saveMedia(next, "보도자료가 저장되었습니다.");
+      closeModal("mediaModal");
+    }
+
+    async function toggleHideMedia(idx) {
+      const next = [...state.media];
+      next[idx] = { ...next[idx], hidden: !next[idx].hidden };
+      if (!next[idx].hidden) delete next[idx].hidden;
+      await saveMedia(next, next[idx].hidden ? "보도자료를 숨김 처리했습니다." : "보도자료를 복원했습니다.");
+    }
+
+    async function deleteMedia(idx) {
+      if (!confirm("완전히 삭제할까요? (자동 수집 항목은 '숨김'을 권장합니다)")) return;
+      await saveMedia(state.media.filter((_, i) => i !== idx), "보도자료를 삭제했습니다.");
+    }
+
+    function openMetricModal(key) {
+      editingMetricKey = key;
+      const v = key ? (state.metrics[key] || {}) : { if:"", jcr:"" };
+      document.getElementById("metricModalTitle").textContent = key ? "저널 지표 수정" : "저널 지표 추가";
+      document.getElementById("metricJournal").value = key;
+      document.getElementById("metricIf").value = v.if || "";
+      document.getElementById("metricJcr").value = v.jcr || "";
+      document.getElementById("metricModal").classList.add("open");
+    }
+
+    async function saveMetricModal() {
+      const j = document.getElementById("metricJournal").value.trim();
+      if (!j) return showToast("저널명을 입력하세요.", "error");
+      const next = { ...state.metrics };
+      if (editingMetricKey && editingMetricKey !== j) delete next[editingMetricKey];
+      next[j] = { if: document.getElementById("metricIf").value.trim(), jcr: document.getElementById("metricJcr").value.trim() };
+      try {
+        shas.metrics = await ghPut("data/journal_metrics.json", next, shas.metrics, "chore: update journal metrics via web admin");
+        state.metrics = next; renderAll(); closeModal("metricModal");
+        showToast("저널 지표가 저장되었습니다. (약 1~2분 뒤 자동 반영)", "ok");
+      } catch (err) { showToast(err.message, "error"); }
+    }
+
+    async function deleteMetric(key) {
+      if (!confirm(`'${key}' 지표를 삭제할까요?`)) return;
+      const next = { ...state.metrics }; delete next[key];
+      try {
+        shas.metrics = await ghPut("data/journal_metrics.json", next, shas.metrics, "chore: delete journal metric via web admin");
+        state.metrics = next; renderAll();
+        showToast("저널 지표를 삭제했습니다.", "ok");
+      } catch (err) { showToast(err.message, "error"); }
+    }
+
+    updateAuthUI();
+    loadFromGithub();
+  </script>
+</body>
+</html>
