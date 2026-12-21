@@ -1063,7 +1063,7 @@ function renderMembers() {
   let html = '';
   if (pi) {
     html += `<section class="pi-card">
-      ${pi.photo ? `<img class="pi-photo" src="${esc(pi.photo)}${pi.photo.includes('?') ? '&' : '?'}v=2" alt="${esc(pi.name)}">` : ''}
+      ${pi.photo ? `<img class="pi-photo" src="${esc(pi.photo)}${pi.photo.includes('?') ? '&' : '?'}v=3" alt="${esc(pi.name)}">` : ''}
       <div class="pi-info">
         <div class="pi-role">${esc(pi.role || 'Principal Investigator')}</div>
         <h2 class="pi-name">${esc(pi.name)}</h2>
