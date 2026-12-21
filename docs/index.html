@@ -9,20 +9,48 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<script>
+(function() {
+  var saved = localStorage.getItem('abc_lab_theme');
+  var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+})();
+</script>
 <style>
 :root {
   --bg: #ffffff;
   --surface: #fafafa;
   --surface-2: #f4f4f5;
+  --card: #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.94);
   --border: #e4e4e7;
   --border-strong: #d4d4d8;
   --ink: #111111;
   --ink-muted: #3f3f46;
   --ink-subtle: #71717a;
+  --ink-inv: #ffffff;
+  --hero-bg: linear-gradient(135deg, #111111 0%, #1c1c20 100%);
   --radius: 8px;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.08);
   --nav-h: 64px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b0b0d;
+  --surface: #141417;
+  --surface-2: #1c1c21;
+  --card: #141417;
+  --header-bg: rgba(11, 11, 13, 0.92);
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --ink: #f4f4f5;
+  --ink-muted: #a1a1aa;
+  --ink-subtle: #71717a;
+  --ink-inv: #111111;
+  --hero-bg: linear-gradient(135deg, #16161a 0%, #09090b 100%);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,6 +64,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Sticky Top Navigation */
@@ -43,7 +72,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1.5px solid var(--border);
   height: var(--nav-h);
@@ -56,7 +85,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 .brand {
   display: flex;
@@ -65,16 +94,12 @@ body {
   text-decoration: none;
   color: var(--ink);
 }
-.brand-logo {
-  height: 36px;
-  width: 36px;
-  display: block;
-  flex-shrink: 0;
-}
+.brand-logo { height: 36px; width: 36px; display: block; flex-shrink: 0; border-radius: 7px; border: 1px solid var(--border); }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-mark { font-size: 19px; font-weight: 900; letter-spacing: 0.04em; color: var(--ink); }
 .brand-sub { font-size: 11px; font-weight: 500; color: var(--ink-subtle); letter-spacing: 0.02em; }
 
+.nav-right { display: flex; align-items: center; gap: 8px; }
 .nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-links a {
   font-size: 13.5px;
@@ -86,11 +111,28 @@ body {
   transition: all 0.14s ease;
 }
 .nav-links a:hover { color: var(--ink); background: var(--surface-2); }
-.nav-links a.active { color: #ffffff; background: var(--ink); }
+.nav-links a.active { color: var(--ink-inv); background: var(--ink); }
+
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.14s ease;
+  flex-shrink: 0;
+}
+.theme-toggle:hover { background: var(--ink); color: var(--ink-inv); border-color: var(--ink); }
 
 .menu-toggle {
   display: none;
-  background: none;
+  background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: 6px;
   padding: 6px 10px;
@@ -124,22 +166,19 @@ main { flex: 1; }
   margin-bottom: 24px;
   border-bottom: 2px solid var(--ink);
 }
-.summary-sub {
-  font-size: 14px;
-  color: var(--ink-muted);
-  max-width: 680px;
-}
+.summary-sub { font-size: 14px; color: var(--ink-muted); max-width: 680px; }
 .kpi-inline { display: flex; gap: 22px; flex-wrap: wrap; }
 .kpi-item { text-align: right; }
 .kpi-val { font-size: 22px; font-weight: 900; color: var(--ink); line-height: 1.1; }
 .kpi-lbl { font-size: 10.5px; font-weight: 700; color: var(--ink-subtle); text-transform: uppercase; letter-spacing: 0.06em; }
 
-/* Home Hero Block (ABC LAB Monochrome Architectural Style) */
+/* Home Hero Block */
 .hero-block {
   padding: 38px 36px 34px;
   margin-bottom: 34px;
-  background: linear-gradient(135deg, #111111 0%, #1c1c20 100%);
+  background: var(--hero-bg);
   color: #ffffff;
+  border: 1px solid #27272a;
   border-radius: 10px;
   position: relative;
   overflow: hidden;
@@ -204,10 +243,7 @@ main { flex: 1; }
   border-bottom: 2px solid var(--ink);
 }
 .section-head h2 { font-size: 20px; font-weight: 900; color: var(--ink); letter-spacing: -0.01em; }
-.cta-link {
-  font-size: 13px; font-weight: 700; color: var(--ink-muted);
-  text-decoration: none; cursor: pointer;
-}
+.cta-link { font-size: 13px; font-weight: 700; color: var(--ink-muted); text-decoration: none; cursor: pointer; }
 .cta-link:hover { color: var(--ink); text-decoration: underline; }
 
 /* Home 4-Column Research Pillars */
@@ -215,7 +251,7 @@ main { flex: 1; }
 .pillar-card {
   display: flex;
   flex-direction: column;
-  background: #ffffff;
+  background: var(--card);
   border: 1px solid var(--border);
   border-top: 3px solid var(--ink);
   border-radius: var(--radius);
@@ -253,7 +289,7 @@ main { flex: 1; }
 .panel-head h2 { font-size: 17.5px; font-weight: 900; color: var(--ink); }
 
 .carousel {
-  background: #ffffff;
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
@@ -264,7 +300,7 @@ main { flex: 1; }
 .car-media {
   position: relative;
   width: 100%;
-  height: 210px;
+  height: 235px;
   background: #ffffff;
   border-bottom: 1px solid var(--border);
   padding: 10px;
@@ -272,30 +308,19 @@ main { flex: 1; }
   align-items: center;
   justify-content: center;
 }
-.car-media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4px; }
-.car-pub-graphic {
-  width: 100%; height: 100%; padding: 18px 22px;
-  background: var(--surface);
-  display: flex; flex-direction: column; justify-content: center; gap: 8px;
-}
-.car-pub-journal { font-size: 13px; font-weight: 700; font-style: italic; color: var(--ink); }
-.car-pub-title-big {
-  font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.42;
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-}
-.car-pub-authors {
-  font-size: 12.5px; color: var(--ink-muted);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+.car-media img {
+  max-width: 100%; max-height: 100%; width: auto; height: auto;
+  object-fit: contain; border-radius: 4px; cursor: zoom-in;
 }
 .car-nav-btn {
   position: absolute; top: 50%; transform: translateY(-50%);
-  width: 30px; height: 30px; border-radius: 999px;
-  border: 1px solid var(--border-strong); background: rgba(255,255,255,0.94);
-  color: var(--ink); font-size: 16px; cursor: pointer;
+  width: 32px; height: 32px; border-radius: 999px;
+  border: 1px solid #d4d4d8; background: rgba(255,255,255,0.94);
+  color: #111111; font-size: 16px; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.08); transition: all 0.14s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12); transition: all 0.14s;
 }
-.car-nav-btn:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.car-nav-btn:hover { background: #111111; color: #ffffff; border-color: #111111; }
 .car-prev { left: 10px; }
 .car-next { right: 10px; }
 .car-body { padding: 14px 16px 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
@@ -330,10 +355,10 @@ main { flex: 1; }
 .tab-btn {
   font-family: inherit; font-size: 12.8px; font-weight: 700;
   padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border-strong);
-  background: #ffffff; color: var(--ink-muted); cursor: pointer; transition: all 0.14s;
+  background: var(--card); color: var(--ink-muted); cursor: pointer; transition: all 0.14s;
 }
 .tab-btn:hover { border-color: var(--ink); color: var(--ink); }
-.tab-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.tab-btn.active { background: var(--ink); color: var(--ink-inv); border-color: var(--ink); }
 
 .search-box { position: relative; min-width: 220px; flex: 0 1 300px; }
 .search-box input {
@@ -341,7 +366,7 @@ main { flex: 1; }
   padding: 8px 12px 8px 34px; border: 1px solid var(--border-strong);
   border-radius: 999px; outline: none; background: var(--surface); color: var(--ink);
 }
-.search-box input:focus { border-color: var(--ink); background: #ffffff; }
+.search-box input:focus { border-color: var(--ink); background: var(--card); }
 .search-box svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: var(--ink-subtle); }
 
 /* Year Heading */
@@ -367,20 +392,20 @@ main { flex: 1; }
   border: 1px solid var(--border-strong);
 }
 .badge-q1, .badge-dark {
-  background: #111111;
-  color: #ffffff;
-  border-color: #111111;
+  background: var(--ink);
+  color: var(--ink-inv);
+  border-color: var(--ink);
 }
 
 /* Research Cards */
 .research-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .r-card {
-  display: flex; flex-direction: column; background: #ffffff;
+  display: flex; flex-direction: column; background: var(--card);
   border: 1px solid var(--border); border-left: 4px solid var(--ink);
   border-radius: var(--radius); padding: 22px 24px; cursor: pointer;
   transition: transform 0.16s, box-shadow 0.16s, background 0.16s;
 }
-.r-card:hover { transform: translateY(-3px); background: var(--surface); box-shadow: var(--shadow-md); }
+.r-card:hover { transform: translateY(-3px); background: var(--surface-2); box-shadow: var(--shadow-md); }
 .r-num { font-size: 11.5px; font-weight: 900; color: var(--ink-subtle); letter-spacing: 0.08em; margin-bottom: 8px; }
 .r-title { font-size: 19px; font-weight: 900; color: var(--ink); line-height: 1.32; margin-bottom: 10px; }
 .r-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.62; flex: 1; margin-bottom: 16px; }
@@ -408,10 +433,10 @@ main { flex: 1; }
 .pi-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 12.5px; }
 .chip-link {
   display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
-  background: #ffffff; border: 1px solid var(--border-strong); color: var(--ink); text-decoration: none; font-weight: 700;
+  background: var(--card); border: 1px solid var(--border-strong); color: var(--ink); text-decoration: none; font-weight: 700;
   cursor: pointer; font-family: inherit; font-size: 12.5px;
 }
-.chip-link:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.chip-link:hover { background: var(--ink); color: var(--ink-inv); border-color: var(--ink); }
 .pi-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
 .pi-col h4 { font-size: 11.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; color: var(--ink); }
 .pi-col ul { list-style: none; font-size: 13px; color: var(--ink-muted); }
@@ -420,13 +445,13 @@ main { flex: 1; }
 
 .member-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
 .member-card {
-  background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
   overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
   transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
 }
 .member-card:hover { transform: translateY(-3px); border-color: var(--ink); box-shadow: var(--shadow-md); }
 .member-photo-wrap {
-  width: 100%; height: 220px; background: var(--surface); padding: 8px;
+  width: 100%; height: 220px; background: #ffffff; padding: 8px;
   border-bottom: 1px solid var(--border); position: relative;
   display: flex; align-items: center; justify-content: center;
 }
@@ -461,35 +486,36 @@ main { flex: 1; }
 }
 .author-mark { font-size: 0.78em; font-weight: 700; line-height: 0; margin-left: 1px; }
 
-.pub-list { display: flex; flex-direction: column; gap: 10px; }
+.pub-list { display: flex; flex-direction: column; gap: 12px; }
 .pub-card {
-  display: flex; gap: 16px; padding: 14px 16px;
+  display: flex; gap: 18px; padding: 15px 17px;
   border: 1px solid var(--border); border-left: 3px solid var(--border-strong);
-  border-radius: 6px; background: var(--surface); align-items: flex-start;
+  border-radius: 8px; background: var(--card); align-items: flex-start;
   transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
 }
 .pub-card:hover { border-left-color: var(--ink); background: var(--surface-2); box-shadow: var(--shadow-sm); }
-.pub-card.is-selected { background: #ffffff; border-left: 3px solid var(--ink); }
+.pub-card.is-selected { border-left: 3px solid var(--ink); }
 .pub-thumb {
-  flex: 0 0 156px; width: 156px; height: 108px; border-radius: 6px; border: 1px solid var(--border);
-  background: #ffffff; display: flex; align-items: center; justify-content: center; cursor: zoom-in; padding: 4px;
+  flex: 0 0 172px; width: 172px; height: 118px; border-radius: 6px; border: 1px solid var(--border);
+  background: #ffffff; display: flex; align-items: center; justify-content: center; cursor: zoom-in; padding: 5px;
+  overflow: hidden;
 }
-.pub-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.pub-thumb img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; transition: transform 0.18s; }
+.pub-thumb:hover img { transform: scale(1.03); }
 .pub-body { flex: 1; min-width: 0; }
-.pub-title { font-size: 15.2px; font-weight: 700; color: var(--ink); margin-bottom: 4px; line-height: 1.44; }
+.pub-title { font-size: 15.5px; font-weight: 700; color: var(--ink); margin-bottom: 5px; line-height: 1.44; }
 .pub-title a { color: inherit; text-decoration: none; }
 .pub-title a:hover { text-decoration: underline; }
-.pub-authors { font-size: 13.5px; color: var(--ink-muted); margin-bottom: 5px; line-height: 1.5; }
+.pub-authors { font-size: 13.5px; color: var(--ink-muted); margin-bottom: 6px; line-height: 1.5; }
 .pub-authors strong { color: var(--ink); font-weight: 700; }
-.pub-venue { font-size: 13.5px; color: #27272a; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.doi-link {
-  font-size: 12px; font-weight: 700; color: var(--ink); text-decoration: underline; margin-left: 4px;
-}
+.pub-venue { font-size: 13.5px; color: var(--ink-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pub-venue strong { color: var(--ink); }
+.doi-link { font-size: 12px; font-weight: 700; color: var(--ink); text-decoration: underline; margin-left: 4px; }
 
 /* Media */
 .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
 .media-card {
-  background: #ffffff; border: 1px solid var(--border); border-left: 3px solid var(--border-strong);
+  background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--border-strong);
   border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
   transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
 }
@@ -508,7 +534,7 @@ main { flex: 1; }
   font-size: 12px; font-weight: 700; color: var(--ink); background: var(--surface-2);
   border: 1px solid var(--border-strong); text-decoration: none; padding: 4px 11px; border-radius: 999px;
 }
-.article-pill:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.article-pill:hover { background: var(--ink); color: var(--ink-inv); border-color: var(--ink); }
 
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; align-items: stretch; }
@@ -521,18 +547,20 @@ main { flex: 1; }
 .contact-list { list-style: none; font-size: 13.8px; }
 .contact-list li { padding: 9px 0; border-top: 1px solid var(--border); display: flex; gap: 12px; }
 .contact-list strong { flex: 0 0 92px; color: var(--ink); }
-.map-frame { width: 100%; min-height: 360px; border: 1px solid var(--border); border-radius: 10px; }
+.map-frame { width: 100%; min-height: 360px; border: 1px solid var(--border); border-radius: 10px; background: #ffffff; }
 
 /* Modals & Lightbox */
-.modal-backdrop { position: fixed; inset: 0; background: rgba(17,17,17,0.62); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.68); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
 .modal-backdrop.open { display: flex; }
-.modal { background: #ffffff; border-radius: 10px; max-width: 820px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.28); position: relative; }
+.modal { background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 10px; max-width: 840px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); position: relative; }
 .modal-close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-2); cursor: pointer; font-size: 18px; color: var(--ink); }
-.modal-close:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.modal-close:hover { background: var(--ink); color: var(--ink-inv); border-color: var(--ink); }
 .modal-sec { margin-top: 18px; }
 .modal-sec h4 { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; color: var(--ink); }
 .rep-list { display: flex; flex-direction: column; gap: 10px; }
-.rep-card { padding: 12px 14px; border: 1px solid var(--border); border-left: 3px solid var(--ink); border-radius: 6px; background: var(--surface); }
+.rep-card { display: flex; gap: 14px; padding: 12px 14px; border: 1px solid var(--border); border-left: 3px solid var(--ink); border-radius: 6px; background: var(--surface); align-items: flex-start; }
+.rep-thumb { flex: 0 0 132px; width: 132px; height: 92px; background: #ffffff; border: 1px solid var(--border); border-radius: 5px; padding: 4px; display: flex; align-items: center; justify-content: center; cursor: zoom-in; }
+.rep-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
 /* Footer */
 .site-footer {
@@ -556,14 +584,14 @@ main { flex: 1; }
   .menu-toggle { display: block; }
   .nav-links {
     display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
-    background: #ffffff; border-bottom: 1.5px solid var(--border);
+    background: var(--card); border-bottom: 1.5px solid var(--border);
     flex-direction: column; padding: 12px 20px 18px; align-items: stretch; gap: 4px;
   }
   .nav-links.open { display: flex; }
   .hero-block { padding: 28px 22px 24px; }
   .pillar-grid, .home-grid, .research-grid, .contact-grid, .pi-cols { grid-template-columns: 1fr; }
-  .pi-card, .pub-card { flex-direction: column; }
-  .pub-thumb { width: 100%; height: 160px; flex: none; }
+  .pi-card, .pub-card, .rep-card { flex-direction: column; }
+  .pub-thumb, .rep-thumb { width: 100%; height: 168px; flex: none; }
 }
 </style>
 </head>
@@ -578,15 +606,18 @@ main { flex: 1; }
         <span class="brand-sub">Advanced Battery Chemistry Laboratory</span>
       </div>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
-    <nav class="nav-links" id="navLinks">
-      <a href="#home" data-page="home">Home</a>
-      <a href="#research" data-page="research">Research</a>
-      <a href="#members" data-page="members">Members</a>
-      <a href="#publications" data-page="publications">Publications</a>
-      <a href="#media" data-page="media">Media</a>
-      <a href="#contact" data-page="contact">Contact</a>
-    </nav>
+    <div class="nav-right">
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" data-page="home">Home</a>
+        <a href="#research" data-page="research">Research</a>
+        <a href="#members" data-page="members">Members</a>
+        <a href="#publications" data-page="publications">Publications</a>
+        <a href="#media" data-page="media">Media</a>
+        <a href="#contact" data-page="contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Light / Dark Mode">☾</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
   </div>
 </header>
 
@@ -662,7 +693,7 @@ main { flex: 1; }
   <section class="page" id="page-publications">
     <h1 class="page-title">Publications</h1>
     <div class="summary-bar">
-      <p class="summary-sub">Peer-reviewed journal articles and preprints by ABC LAB. <a id="pubScholarLink" href="https://scholar.google.com/citations?user=u9vgs_wAAAAJ&hl=ko" target="_blank" rel="noopener" style="color:#111;font-weight:700;margin-left:6px;">Google Scholar ↗</a></p>
+      <p class="summary-sub">Peer-reviewed journal articles and preprints by ABC LAB. Click any TOC graphic to enlarge. <a id="pubScholarLink" href="https://scholar.google.com/citations?user=u9vgs_wAAAAJ&hl=ko" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700;margin-left:6px;">Google Scholar ↗</a></p>
       <div class="kpi-inline">
         <div class="kpi-item"><div class="kpi-val" id="kpiPubTotal">—</div><div class="kpi-lbl">Total</div></div>
         <div class="kpi-item"><div class="kpi-val" id="kpiPubFirst">—</div><div class="kpi-lbl">1st Author</div></div>
@@ -732,21 +763,73 @@ main { flex: 1; }
 
 <!-- Lightbox -->
 <div class="modal-backdrop" id="lbBackdrop" style="cursor:zoom-out;">
-  <div style="background:#fff;border-radius:10px;padding:16px;max-width:860px;max-height:88vh;text-align:center;">
-    <img id="lbImg" src="" alt="Figure" style="max-width:100%;max-height:74vh;object-fit:contain;border-radius:6px;">
-    <div id="lbCap" style="margin-top:10px;font-size:13.5px;font-weight:700;"></div>
+  <div style="background:#ffffff;color:#111111;border-radius:10px;padding:16px;max-width:880px;max-height:88vh;text-align:center;">
+    <img id="lbImg" src="" alt="TOC Graphic" style="max-width:100%;max-height:74vh;object-fit:contain;border-radius:6px;">
+    <div id="lbCap" style="margin-top:10px;font-size:13.5px;font-weight:700;color:#111111;"></div>
   </div>
 </div>
 
 <script>
+const SHEET_ID = '1R0bqpAR89TYySiOZUVCAIDyZwnqcdcxqDKyk8pqLqX0';
 const PAGES = ['home', 'research', 'members', 'publications', 'media', 'contact'];
 let state = { site: null, members: null, pubs: [], media: [], metrics: {}, metricsLc: {} };
+
+// Theme Toggle
+function syncThemeBtn() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.getElementById('themeToggle').textContent = isDark ? '☀' : '☾';
+}
+document.getElementById('themeToggle').onclick = () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('abc_lab_theme', 'light');
+  } else {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    localStorage.setItem('abc_lab_theme', 'dark');
+  }
+  syncThemeBtn();
+};
+syncThemeBtn();
+
+// Google Sheets Live JSONP Loader (same engine as SETL)
+function loadSheet(sheetName) {
+  return new Promise((resolve, reject) => {
+    const cb = '__abc_' + sheetName.replace(/[^a-zA-Z0-9]/g, '') + '_' + Math.floor(Math.random() * 1e9);
+    const s = document.createElement('script');
+    const t = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, 12000);
+    function cleanup() { clearTimeout(t); delete window[cb]; if (s.parentNode) s.parentNode.removeChild(s); }
+    window[cb] = resp => {
+      cleanup();
+      if (!resp || resp.status === 'error' || !resp.table) { reject(new Error('Err')); return; }
+      const cols = resp.table.cols.map(c => (c.label || '').trim());
+      const rows = (resp.table.rows || []).map(r => {
+        const obj = {};
+        cols.forEach((col, i) => {
+          const c = r.c && r.c[i];
+          obj[col] = c && c.v !== null && c.v !== undefined ? String(c.v).trim() : '';
+        });
+        return obj;
+      }).filter(o => Object.values(o).some(v => v !== ''));
+      resolve(rows);
+    };
+    s.onerror = () => { cleanup(); reject(new Error('Net')); };
+    s.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?sheet=' + encodeURIComponent(sheetName) + '&headers=1&tqx=responseHandler:' + cb;
+    document.head.appendChild(s);
+  });
+}
 
 function esc(s) {
   return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 function normDoi(d) {
   return String(d || '').toLowerCase().trim().replace(/^https?:\/\/doi\.org\//, '');
+}
+function normTitle(t) {
+  return String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+function isTrue(v) {
+  return /^true$/i.test(String(v || '').trim());
 }
 function boldPi(authors) {
   return esc(authors)
@@ -814,6 +897,21 @@ function openModal(html) {
   document.getElementById('modalBody').innerHTML = html;
   document.getElementById('modalBackdrop').classList.add('open');
   pushOverlayState();
+  bindLightbox(document.getElementById('modalBody'));
+}
+function openLightbox(src, cap) {
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lbCap').textContent = cap || '';
+  document.getElementById('lbBackdrop').classList.add('open');
+  pushOverlayState();
+}
+function bindLightbox(root) {
+  root.querySelectorAll('[data-lb-src]').forEach(el => {
+    el.onclick = e => {
+      e.stopPropagation();
+      openLightbox(el.dataset.lbSrc, el.dataset.lbCap);
+    };
+  });
 }
 document.getElementById('modalClose').onclick = () => closeOverlays(false);
 document.getElementById('modalBackdrop').onclick = e => { if (e.target.id === 'modalBackdrop') closeOverlays(false); };
@@ -825,24 +923,17 @@ window.addEventListener('popstate', () => {
   }
 });
 
-// Carousel Helper
+// Carousel Helper (with TOC Graphics!)
 function mountCarousel(containerId, slides, intervalMs) {
   const el = document.getElementById(containerId);
   if (!slides.length) { el.innerHTML = '<div class="empty">No items available.</div>'; return; }
   let idx = 0, timer = null;
   function render() {
     const s = slides[idx];
-    const mediaHtml = s.img
-      ? `<img src="${esc(s.img)}" alt="${esc(s.title)}">`
-      : `<div class="car-pub-graphic">
-           <div class="car-pub-journal">${esc(s.metaAccent)} ${s.badge || ''}</div>
-           <div class="car-pub-title-big">${esc(s.title)}</div>
-           <div class="car-pub-authors">${s.authorsHtml || ''}</div>
-         </div>`;
     const tHtml = s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title);
     el.innerHTML = `<div class="carousel">
       <div class="car-media">
-        ${mediaHtml}
+        <img src="${esc(s.img)}" alt="${esc(s.title)}" data-lb-src="${esc(s.img)}" data-lb-cap="${esc(s.title)}">
         ${slides.length > 1 ? '<button class="car-nav-btn car-prev" aria-label="Previous">‹</button><button class="car-nav-btn car-next" aria-label="Next">›</button>' : ''}
       </div>
       <div class="car-body">
@@ -857,6 +948,7 @@ function mountCarousel(containerId, slides, intervalMs) {
     if (p) p.onclick = () => { idx = (idx - 1 + slides.length) % slides.length; render(); };
     if (n) n.onclick = () => { idx = (idx + 1) % slides.length; render(); };
     el.querySelectorAll('.car-dot').forEach(d => { d.onclick = () => { idx = parseInt(d.dataset.i, 10); render(); }; });
+    bindLightbox(el);
   }
   function start() { stop(); if (slides.length > 1) timer = setInterval(() => { idx = (idx + 1) % slides.length; render(); }, intervalMs); }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
@@ -888,20 +980,19 @@ function renderHome() {
     };
   });
 
-  // Recent Publications Carousel (top 4 newest)
-  const pubSlides = state.pubs.slice(0, 4).map(p => ({
-    img: p.image || '',
+  // Recent Publications Carousel (with TOC graphics!)
+  const pubSlides = state.pubs.filter(p => p.image).slice(0, 5).map(p => ({
+    img: p.image,
     title: p.title,
     url: p.doi ? `https://doi.org/${normDoi(p.doi)}` : '#publications',
     metaAccent: p.journal || String(p.year),
     metaRest: String(p.year || ''),
-    badge: getMetricBadge(p.journal),
-    authorsHtml: boldPi(p.authors || '')
+    badge: getMetricBadge(p.journal)
   }));
   mountCarousel('homePubCarousel', pubSlides, 5200);
 
-  // Latest Media Carousel (top 4 with thumbnails)
-  const mediaSlides = state.media.filter(m => m.image).slice(0, 4).map(m => ({
+  // Latest Media Carousel
+  const mediaSlides = state.media.filter(m => m.image).slice(0, 5).map(m => ({
     img: m.image,
     title: m.title,
     url: (m.links && m.links[0] && m.links[0].url) ? m.links[0].url : '#media',
@@ -912,7 +1003,7 @@ function renderHome() {
   mountCarousel('homeMediaCarousel', mediaSlides, 5600);
 }
 
-// Render Research + Detail Modal
+// Render Research + Detail Modal (with TOC thumbnails!)
 function openResearchModal(tr) {
   const matched = matchTrackPubs(tr);
   openModal(`
@@ -925,12 +1016,15 @@ function openResearchModal(tr) {
     </div>
     <div class="rep-list">${matched.slice(0, 8).map(p => `
       <article class="rep-card">
-        <div class="pub-title">${p.doi ? `<a href="https://doi.org/${esc(normDoi(p.doi))}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</div>
-        <div class="pub-authors">${boldPi(p.authors || '')}</div>
-        <div class="pub-venue">
-          <strong><em>${esc(p.journal || '')}</em></strong>${p.volume_pages ? ', ' + esc(p.volume_pages) : ''} (${esc(p.year)})
-          ${getMetricBadge(p.journal)}
-          ${p.doi ? `<a class="doi-link" href="https://doi.org/${esc(normDoi(p.doi))}" target="_blank" rel="noopener">DOI ↗</a>` : ''}
+        ${p.image ? `<div class="rep-thumb" data-lb-src="${esc(p.image)}" data-lb-cap="${esc(p.title)}"><img src="${esc(p.image)}" loading="lazy"></div>` : ''}
+        <div style="flex:1;min-width:0;">
+          <div class="pub-title">${p.doi ? `<a href="https://doi.org/${esc(normDoi(p.doi))}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</div>
+          <div class="pub-authors">${boldPi(p.authors || '')}</div>
+          <div class="pub-venue">
+            <strong><em>${esc(p.journal || '')}</em></strong>${p.volume_pages ? ', ' + esc(p.volume_pages) : ''} (${esc(p.year)})
+            ${getMetricBadge(p.journal)}
+            ${p.doi ? `<a class="doi-link" href="https://doi.org/${esc(normDoi(p.doi))}" target="_blank" rel="noopener">DOI ↗</a>` : ''}
+          </div>
         </div>
       </article>`).join('') || '<div class="empty">No linked publications yet.</div>'}</div>
   `);
@@ -1021,7 +1115,7 @@ function renderMembers() {
       const mPubs = state.pubs.filter(p => (p.authors || '').toLowerCase().includes(nm));
       openModal(`
         <div style="display:flex;gap:18px;align-items:center;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border);">
-          ${m.photo ? `<img src="${esc(m.photo)}" style="width:96px;height:114px;object-fit:contain;border:1px solid var(--border);border-radius:8px;">` : ''}
+          ${m.photo ? `<img src="${esc(m.photo)}" style="width:96px;height:114px;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:8px;padding:3px;">` : ''}
           <div>
             <div class="pi-role">${esc(m.degree || m.category || '')}</div>
             <h2 style="font-size:22px;font-weight:900;">${esc(m.name)}</h2>
@@ -1029,20 +1123,20 @@ function renderMembers() {
           </div>
         </div>
         ${m.researchInterest ? `<div class="modal-sec"><h4>Research Interest</h4><p style="font-size:14px;color:var(--ink-muted);">${esc(m.researchInterest)}</p></div>` : ''}
-        ${mPubs.length ? `<div class="modal-sec"><h4>Publications (${mPubs.length})</h4><div class="rep-list">${mPubs.map(p => `<div class="rep-card"><div class="pub-title">${esc(p.title)}</div><div class="pub-venue"><strong><em>${esc(p.journal)}</em></strong> (${esc(p.year)})</div></div>`).join('')}</div></div>` : ''}
+        ${mPubs.length ? `<div class="modal-sec"><h4>Publications (${mPubs.length})</h4><div class="rep-list">${mPubs.map(p => `<div class="rep-card"><div><div class="pub-title">${esc(p.title)}</div><div class="pub-venue"><strong><em>${esc(p.journal)}</em></strong> (${esc(p.year)})</div></div></div>`).join('')}</div></div>` : ''}
       `);
     };
   });
 }
 
-// Render Publications
+// Render Publications (with TOC Graphics & Lightbox!)
 let activePubYr = 'All';
 function renderPubCard(p, num, isSelected) {
   const doi = normDoi(p.doi);
   const doiLink = doi ? `<a class="doi-link" href="https://doi.org/${esc(doi)}" target="_blank" rel="noopener">DOI ↗</a>` : '';
   const vp = p.volume_pages ? `, ${esc(p.volume_pages)}` : '';
   return `<article class="pub-card ${isSelected ? 'is-selected' : ''}">
-    ${p.image ? `<div class="pub-thumb" data-src="${esc(p.image)}" data-cap="${esc(p.title)}"><img src="${esc(p.image)}" loading="lazy"></div>` : ''}
+    ${p.image ? `<div class="pub-thumb" data-lb-src="${esc(p.image)}" data-lb-cap="${esc(p.title)}"><img src="${esc(p.image)}" alt="TOC" loading="lazy"></div>` : ''}
     <div class="pub-body">
       <div class="pub-title">${num ? `[${num}] ` : ''}${doi ? `<a href="https://doi.org/${esc(doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</div>
       <div class="pub-authors">${boldPi(p.authors || '')}</div>
@@ -1062,6 +1156,7 @@ function renderPubs() {
   selWrap.innerHTML = selectedPubs.length
     ? `<div class="selected-box"><h3>Selected Publications</h3><div class="pub-list">${selectedPubs.map(p => renderPubCard(p, null, true)).join('')}</div></div>`
     : '';
+  bindLightbox(selWrap);
 
   const years = [...new Set(state.pubs.map(p => String(p.year || '')))].filter(Boolean).sort((a, b) => Number(b) - Number(a));
   const tEl = document.getElementById('pubTabs');
@@ -1099,14 +1194,7 @@ function renderPubs() {
   }
   const c = document.getElementById('pubContainer');
   c.innerHTML = html;
-  c.querySelectorAll('.pub-thumb').forEach(el => {
-    el.onclick = () => {
-      document.getElementById('lbImg').src = el.dataset.src;
-      document.getElementById('lbCap').textContent = el.dataset.cap;
-      document.getElementById('lbBackdrop').classList.add('open');
-      pushOverlayState();
-    };
-  });
+  bindLightbox(c);
 }
 document.getElementById('pubSearch').oninput = renderPubs;
 
@@ -1175,30 +1263,167 @@ function renderContact() {
       <ul class="contact-list">
         <li><strong>Laboratory</strong><span>${esc(c.affiliation || 'ABC LAB — Kyung Hee University')}</span></li>
         ${c.address ? `<li><strong>Address</strong><span>${esc(c.address)}</span></li>` : ''}
-        <li><strong>Email</strong><span><a href="mailto:${esc(c.email)}" style="color:#111;font-weight:700;">${esc(c.email)}</a></span></li>
-        <li><strong>Scholar</strong><span><a href="${esc(state.site.scholarUrl)}" target="_blank" rel="noopener" style="color:#111;font-weight:700;">Google Scholar Profile ↗</a></span></li>
+        <li><strong>Email</strong><span><a href="mailto:${esc(c.email)}" style="color:var(--ink);font-weight:700;">${esc(c.email)}</a></span></li>
+        <li><strong>Scholar</strong><span><a href="${esc(state.site.scholarUrl)}" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700;">Google Scholar Profile ↗</a></span></li>
       </ul>
     </div>
     <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${mapUrl}"></iframe>
   `;
 }
 
-// Boot: Load all JSON data files in parallel
-const bust = '?_=' + Date.now();
-Promise.all([
-  fetch('data/site.json' + bust).then(r => r.json()),
-  fetch('data/members.json' + bust).then(r => r.json()),
-  fetch('data/publications.json' + bust).then(r => r.json()),
-  fetch('data/media.json' + bust).then(r => r.json()),
-  fetch('data/journal_metrics.json' + bust).then(r => r.json()),
-]).then(([site, members, pubs, media, metrics]) => {
+// Boot: Load live from Google Sheet (with graceful JSON fallback + local TOC image lookup)
+async function boot() {
+  const bust = '?_=' + Date.now();
+  const [fallbackSite, fallbackMembers, fallbackPubs, fallbackMedia, fallbackMetrics] = await Promise.all([
+    fetch('data/site.json' + bust).then(r => r.json()).catch(() => ({})),
+    fetch('data/members.json' + bust).then(r => r.json()).catch(() => ({})),
+    fetch('data/publications.json' + bust).then(r => r.json()).catch(() => []),
+    fetch('data/media.json' + bust).then(r => r.json()).catch(() => []),
+    fetch('data/journal_metrics.json' + bust).then(r => r.json()).catch(() => ({})),
+  ]);
+
+  // Build local TOC lookup map (by DOI and normalized title) so TOC images appear even if Google Sheet ImageURL cell is blank
+  const tocByDoi = {}, tocByTitle = {};
+  (fallbackPubs || []).forEach(p => {
+    if (p.image) {
+      if (p.doi) tocByDoi[normDoi(p.doi)] = p.image;
+      if (p.title) tocByTitle[normTitle(p.title)] = p.image;
+    }
+  });
+
+  const [shPubs, shMedia, shResearch, shMembers, shMetrics, shSite] = await Promise.all([
+    loadSheet('Publications').catch(() => null),
+    loadSheet('Media').catch(() => null),
+    loadSheet('Research').catch(() => null),
+    loadSheet('Members').catch(() => null),
+    loadSheet('JournalMetrics').catch(() => null),
+    loadSheet('SiteInfo').catch(() => null),
+  ]);
+
+  // 1. SiteInfo + Research
+  const site = { ...fallbackSite };
+  if (shSite && shSite.length) {
+    const kv = {};
+    shSite.forEach(r => { if (r.Key) kv[r.Key] = r.Value || ''; });
+    if (kv.LabShort) site.labShort = kv.LabShort;
+    if (kv.LabFull) site.labFull = kv.LabFull;
+    if (kv.Kicker) site.kicker = kv.Kicker;
+    if (kv.Headline) site.headline = kv.Headline;
+    if (kv.WelcomeText) site.welcomeText = kv.WelcomeText;
+    if (kv.NewsTitle) site.newsTitle = kv.NewsTitle;
+    if (kv.NewsItems) site.newsItems = kv.NewsItems.split(' || ').filter(Boolean);
+    if (kv.ScholarURL) site.scholarUrl = kv.ScholarURL;
+    if (kv.ORCID) site.orcidUrl = kv.ORCID;
+    site.contact = {
+      ...(site.contact || {}),
+      heading: kv.ContactHeading || (site.contact && site.contact.heading),
+      recruitingText: kv.RecruitingText || (site.contact && site.contact.recruitingText),
+      email: kv.ContactEmail || (site.contact && site.contact.email),
+      affiliation: kv.ContactAffiliation || (site.contact && site.contact.affiliation),
+      address: kv.ContactAddress || (site.contact && site.contact.address),
+      mapQuery: kv.MapQuery || (site.contact && site.contact.mapQuery),
+    };
+  }
+  if (shResearch && shResearch.length) {
+    site.researchTracks = shResearch.map(r => ({
+      id: r.TrackID,
+      num: r.Num,
+      tag: r.Tag,
+      homeTitle: r.HomeTitle || r.Title,
+      homeDesc: r.HomeDesc || r.Detail,
+      title: r.Title,
+      detail: r.Detail,
+      keywords: String(r.Keywords || '').split(',').map(s => s.trim()).filter(Boolean),
+    }));
+  }
   state.site = site;
+
+  // 2. Members
+  const members = { ...fallbackMembers };
+  if (shMembers && shMembers.length) {
+    const piRow = shMembers.find(r => /^pi$/i.test(r.Category || ''));
+    if (piRow) {
+      members.pi = {
+        name: piRow.Name,
+        role: piRow.Role || 'Principal Investigator',
+        title: piRow.Title,
+        affiliation: piRow.Affiliation,
+        researchFocus: piRow.ResearchFocus,
+        email: piRow.Email,
+        scholarUrl: piRow.ScholarURL,
+        orcidUrl: piRow.ORCID,
+        photo: piRow.PhotoURL || (fallbackMembers.pi && fallbackMembers.pi.photo) || '',
+        education: String(piRow.Education || '').split(' || ').filter(Boolean),
+        experience: String(piRow.Experience || '').split(' || ').filter(Boolean),
+        awards: String(piRow.Awards || '').split(' || ').filter(Boolean),
+        conferences: String(piRow.Conferences || '').split(' || ').filter(Boolean),
+      };
+    }
+    members.members = shMembers.filter(r => !/^pi$/i.test(r.Category || '')).map(r => ({
+      category: r.Category,
+      name: r.Name,
+      role: r.Role,
+      degree: r.Title,
+      affiliation: r.Affiliation,
+      researchInterest: r.ResearchFocus,
+      email: r.Email,
+      scholarUrl: r.ScholarURL,
+      photo: r.PhotoURL,
+    }));
+  }
   state.members = members;
-  state.pubs = (pubs || []).filter(p => !p.hidden);
-  state.media = (media || []).filter(m => !m.hidden);
-  state.metrics = metrics || {};
+
+  // 3. Publications (from live Google Sheet, enriched with local TOC graphics)
+  const rawPubs = (shPubs && shPubs.length)
+    ? shPubs.map(r => {
+        const doi = normDoi(r.DOI);
+        const img = r.ImageURL || (doi && tocByDoi[doi]) || tocByTitle[normTitle(r.Title)] || '';
+        return {
+          year: Number(r.Year) || 0,
+          date: r.Date || '',
+          title: r.Title || '',
+          authors: r.Authors || '',
+          journal: r.Journal || '',
+          volume_pages: r.VolumePages || '',
+          doi: r.DOI || '',
+          image: img,
+          selected: isTrue(r.Selected),
+          hidden: isTrue(r.Hidden),
+        };
+      })
+    : (fallbackPubs || []);
+  state.pubs = rawPubs
+    .filter(p => !p.hidden && p.title)
+    .sort((a, b) => (Number(b.year || 0) - Number(a.year || 0)) || String(b.date || '').localeCompare(String(a.date || '')));
+
+  // 4. Media
+  const rawMedia = (shMedia && shMedia.length)
+    ? shMedia.map(r => ({
+        year: Number(r.Year) || 0,
+        date: r.Date || '',
+        display_date: r.DisplayDate || r.Year || '',
+        title: r.Title || '',
+        outlet: r.Outlet || '',
+        tag: r.Tag || '',
+        image: r.ImageURL || '',
+        links: String(r.Links || '').split(' || ').filter(Boolean).map(seg => {
+          const idx = seg.indexOf('|');
+          return idx >= 0 ? { label: seg.slice(0, idx).trim(), url: seg.slice(idx + 1).trim() } : { label: 'Article', url: seg.trim() };
+        }),
+        hidden: isTrue(r.Hidden),
+      }))
+    : (fallbackMedia || []);
+  state.media = rawMedia
+    .filter(m => !m.hidden && m.title)
+    .sort((a, b) => (Number(b.year || 0) - Number(a.year || 0)) || String(b.date || '').localeCompare(String(a.date || '')));
+
+  // 5. Journal Metrics
+  const metrics = (shMetrics && shMetrics.length)
+    ? Object.fromEntries(shMetrics.filter(r => r.Journal).map(r => [r.Journal, { if: r.IF || '', jcr: r.JCR || '' }]))
+    : (fallbackMetrics || {});
+  state.metrics = metrics;
   state.metricsLc = {};
-  Object.entries(state.metrics).forEach(([k, v]) => { state.metricsLc[k.toLowerCase()] = v; });
+  Object.entries(metrics).forEach(([k, v]) => { state.metricsLc[k.toLowerCase()] = v; });
 
   // KPIs
   document.getElementById('kpiPubTotal').textContent = state.pubs.length;
@@ -1217,7 +1442,9 @@ Promise.all([
   renderPubs();
   renderMedia();
   renderContact();
-}).catch(err => {
+}
+
+boot().catch(err => {
   console.error(err);
   document.getElementById('pubContainer').innerHTML = '<div class="empty">Failed to load data. Please refresh.</div>';
 });

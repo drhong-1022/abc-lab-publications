@@ -6,7 +6,8 @@
     "authors": "Y Choi, LH Seung, Y Lee, S Baik, Y Na, TH Hong, SM Ko, G Shin, JT Lee, H Kim*, S Lee*, SY Hwang*",
     "journal": "Chemical Engineering Journal",
     "volume_pages": "184842",
-    "doi": "10.1016/j.cej.2026.184842"
+    "doi": "10.1016/j.cej.2026.184842",
+    "image": "img/toc/toc_2026_01.png"
   },
   {
     "year": 2026,
@@ -15,7 +16,8 @@
     "authors": "JS Lee, TH Hong, S Song, YH Lee, DJ Kim, SY Kim, KC Kim*, JT Lee*",
     "journal": "Chemical Engineering Journal",
     "volume_pages": "181485",
-    "doi": "10.1016/j.cej.2026.181485"
+    "doi": "10.1016/j.cej.2026.181485",
+    "image": "img/toc/toc_2026_02.jpg"
   },
   {
     "year": 2026,
@@ -24,7 +26,8 @@
     "authors": "H Jang, TH Hong, DJ Kim, HA Jang, YH Lee, HW Jung, D Choi*, JH Ko*, JT Lee*",
     "journal": "Journal of Energy Storage",
     "volume_pages": "168, 122635",
-    "doi": "10.1016/j.est.2026.122635"
+    "doi": "10.1016/j.est.2026.122635",
+    "image": "img/toc/toc_2026_03.jpg"
   },
   {
     "year": 2026,
@@ -33,7 +36,8 @@
     "authors": "DJ Kim†, TH Hong†, N Kim, SY Kim, F Wu*, SY Hwang*, JT Lee*",
     "journal": "Materials Today",
     "volume_pages": "96, 103332",
-    "doi": "10.1016/j.mattod.2026.103332"
+    "doi": "10.1016/j.mattod.2026.103332",
+    "image": "img/toc/toc_2026_04.jpg"
   },
   {
     "year": 2026,
@@ -51,7 +55,8 @@
     "authors": "JS Lee†, HW Jung†, TH Hong, JS Lee, JD Kim, JT Lee*",
     "journal": "Journal of Materials Chemistry A",
     "volume_pages": "13 (41), 35566–35574",
-    "doi": "10.1039/d5ta03788c"
+    "doi": "10.1039/d5ta03788c",
+    "image": "img/toc/toc_2025_06.jpg"
   },
   {
     "year": 2025,
@@ -60,7 +65,8 @@
     "authors": "DJ Kim†, HW Jung†, TH Hong, SM Ko, JS Lee, JT Lee*",
     "journal": "Energy Storage Materials",
     "volume_pages": "104682",
-    "doi": "10.1016/j.ensm.2025.104682"
+    "doi": "10.1016/j.ensm.2025.104682",
+    "image": "img/toc/toc_2025_07.png"
   },
   {
     "year": 2025,
@@ -69,7 +75,8 @@
     "authors": "TH Hong†, H Jang†, H Jin, HA Jang, DJ Kim, YH Lee, S Pyo, J Choi, D Choi*, JH Ko*, JT Lee*",
     "journal": "Materials Today",
     "volume_pages": "",
-    "doi": "10.1016/j.mattod.2025.07.018"
+    "doi": "10.1016/j.mattod.2025.07.018",
+    "image": "img/toc/toc_2025_08.jpg"
   },
   {
     "year": 2025,
@@ -78,7 +85,8 @@
     "authors": "DJ Kim†, TH Hong†, JS Lee, HW Jung, YH Lee, HY Jung, H Jang, JT Lee*",
     "journal": "Small",
     "volume_pages": "e2503037",
-    "doi": "10.1002/smll.202503037"
+    "doi": "10.1002/smll.202503037",
+    "image": "img/toc/toc_2025_09.jpg"
   },
   {
     "year": 2025,
@@ -87,7 +95,8 @@
     "authors": "JS Lee†, TH Hong†, DJ Kim, HW Jung, HY Jung, S Moon, J You*, JT Lee*",
     "journal": "Chemical Engineering Journal",
     "volume_pages": "509, 160988",
-    "doi": "10.1016/j.cej.2025.160988"
+    "doi": "10.1016/j.cej.2025.160988",
+    "image": "img/toc/toc_2025_10.jpg"
   },
   {
     "year": 2025,
@@ -96,7 +105,8 @@
     "authors": "H Jin†, HY Jung†, Y Lee, G Cho, H Jang, TH Hong, JT Lee*, D Choi*",
     "journal": "Applied Surface Science",
     "volume_pages": "694, 162732",
-    "doi": "10.1016/j.apsusc.2025.162732"
+    "doi": "10.1016/j.apsusc.2025.162732",
+    "image": "img/toc/toc_2025_11.jpg"
   },
   {
     "year": 2025,
@@ -105,7 +115,8 @@
     "authors": "W Min†, TH Hong†, J Hwang, YH Lee, J Kee, DJ Kim, JT Lee*, D Kim*",
     "journal": "Advanced Functional Materials",
     "volume_pages": "35 (8), 2415619",
-    "doi": "10.1002/adfm.202415619"
+    "doi": "10.1002/adfm.202415619",
+    "image": "img/toc/toc_2025_12.png"
   },
   {
     "year": 2025,
@@ -114,7 +125,8 @@
     "authors": "TH Hong, DJ Kim, SM Ko, JT Lee*",
     "journal": "Korean Journal of Chemical Engineering",
     "volume_pages": "42 (7), 1475–1490",
-    "doi": "10.1007/s11814-025-00408-1"
+    "doi": "10.1007/s11814-025-00408-1",
+    "image": "img/toc/toc_2025_13.jpg"
   },
   {
     "year": 2025,
@@ -123,7 +135,8 @@
     "authors": "HY Jung†, HW Jung†, MH Koo†, TH Hong, DJ Kim, JS Lee, YH Lee, H Jang, JH Kim, S Kim, EJ Heo, S Lee*, UJ Youn*, JT Lee*",
     "journal": "Materials Today",
     "volume_pages": "83, 231–241",
-    "doi": "10.1016/j.mattod.2025.01.006"
+    "doi": "10.1016/j.mattod.2025.01.006",
+    "image": "img/toc/toc_2025_14.png"
   },
   {
     "year": 2024,
@@ -132,7 +145,8 @@
     "authors": "JD Kim, TH Hong, JT Lee*",
     "journal": "Journal of Power Sources",
     "volume_pages": "593, 233982",
-    "doi": "10.1016/j.jpowsour.2023.233982"
+    "doi": "10.1016/j.jpowsour.2023.233982",
+    "image": "img/toc/toc_2024_15.png"
   },
   {
     "year": 2024,
@@ -141,7 +155,8 @@
     "authors": "TH Hong†, JD Kim†, JS Lee, Y Choi, HY Jung, YH Lee, SY Hwang*, KS Eom*, JT Lee*",
     "journal": "Journal of Materials Chemistry A",
     "volume_pages": "12 (4), 1998–2003",
-    "doi": "10.1039/d3ta06151e"
+    "doi": "10.1039/d3ta06151e",
+    "image": "img/toc/toc_2024_16.png"
   },
   {
     "year": 2023,
@@ -150,7 +165,8 @@
     "authors": "TH Hong†, JD Kim†, W Kang, YH Lee, C Jo*, JT Lee*",
     "journal": "Chemical Engineering Journal",
     "volume_pages": "475, 146132",
-    "doi": "10.1016/j.cej.2023.146132"
+    "doi": "10.1016/j.cej.2023.146132",
+    "image": "img/toc/toc_2023_17.jpg"
   },
   {
     "year": 2023,
@@ -159,7 +175,8 @@
     "authors": "TH Hong†, W Min†, G Choi, JD Kim, JT Lee*, D Kim*",
     "journal": "Advanced Energy Materials",
     "volume_pages": "2300636",
-    "doi": "10.1002/aenm.202300636"
+    "doi": "10.1002/aenm.202300636",
+    "image": "img/toc/toc_2023_18.png"
   },
   {
     "year": 2023,
@@ -168,7 +185,8 @@
     "authors": "TH Hong†, J Kee†, H Jang, D Kwon, D Kim*, JT Lee*",
     "journal": "Journal of Alloys and Compounds",
     "volume_pages": "169789",
-    "doi": "10.1016/j.jallcom.2023.169789"
+    "doi": "10.1016/j.jallcom.2023.169789",
+    "image": "img/toc/toc_2023_19.png"
   },
   {
     "year": 2022,
@@ -177,7 +195,8 @@
     "authors": "TH Hong†, JY Kee†, D Kwon, S Park, D Kim*, JT Lee*",
     "journal": "ACS Applied Energy Materials",
     "volume_pages": "5 (10), 12583–12591",
-    "doi": "10.1021/acsaem.2c02221"
+    "doi": "10.1021/acsaem.2c02221",
+    "image": "img/toc/toc_2022_20.jpg"
   },
   {
     "year": 2022,
@@ -186,7 +205,8 @@
     "authors": "TH Hong†, YH Lee†, H Jang, JT Lee*",
     "journal": "Journal of The Electrochemical Society",
     "volume_pages": "169 (8), 080517",
-    "doi": "10.1149/1945-7111/ac86a9"
+    "doi": "10.1149/1945-7111/ac86a9",
+    "image": "img/toc/toc_2022_21.jpg"
   },
   {
     "year": 2022,
@@ -195,6 +215,7 @@
     "authors": "S Park†, TH Hong†, D Kwon, JT Lee*, D Kim*",
     "journal": "ACS Applied Energy Materials",
     "volume_pages": "5 (4), 5219–5226",
-    "doi": "10.1021/acsaem.2c00581"
+    "doi": "10.1021/acsaem.2c00581",
+    "image": "img/toc/toc_2022_22.png"
   }
 ]
