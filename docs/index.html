@@ -853,9 +853,12 @@ function getMetricBadge(journal) {
   return `<span class="${cls}">${parts.join(' | ')}</span>`;
 }
 function matchTrackPubs(track) {
-  const kws = (track.keywords || []).map(k => k.toLowerCase());
+  const kws = (track.keywords || []).map(k => k.toLowerCase()).filter(Boolean);
+  if (!kws.length) return [];
+  const exKws = (track.excludeKeywords || (track.id === 'solid-state-conversion' ? ['dry-process', 'dry-electrode', 'solvent-free'] : [])).map(k => k.toLowerCase());
   return state.pubs.filter(p => {
     const hay = `${p.title || ''} ${p.journal || ''}`.toLowerCase();
+    if (exKws.some(ek => hay.includes(ek))) return false;
     return kws.some(kw => hay.includes(kw));
   });
 }
@@ -966,13 +969,15 @@ function renderHome() {
   document.getElementById('newsList').innerHTML = (s.newsItems || []).map(x => `<li>${esc(x)}</li>`).join('');
 
   const tracks = s.researchTracks || [];
-  document.getElementById('homePillars').innerHTML = tracks.map((tr, i) => `
-    <div class="pillar-card" data-idx="${i}">
+  document.getElementById('homePillars').innerHTML = tracks.map((tr, i) => {
+    const cnt = matchTrackPubs(tr).length;
+    return `<div class="pillar-card" data-idx="${i}">
       <span class="pillar-num">${esc(tr.num)} · ${esc(tr.tag || '')}</span>
       <h3 class="pillar-title">${esc(tr.homeTitle || tr.title)}</h3>
       <p class="pillar-desc">${esc(tr.homeDesc || tr.detail)}</p>
-      <div class="pillar-more"><span>Explore →</span><span>${matchTrackPubs(tr).length} papers</span></div>
-    </div>`).join('');
+      <div class="pillar-more"><span>Explore →</span><span>${cnt > 0 ? cnt + ' papers' : 'Upcoming'}</span></div>
+    </div>`;
+  }).join('');
   document.querySelectorAll('#homePillars .pillar-card').forEach(c => {
     c.onclick = () => {
       location.hash = '#research';
@@ -1014,7 +1019,7 @@ function openResearchModal(tr) {
       <h4 style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:0.06em;">Related Publications (${matched.length})</h4>
       <a class="cta-link" href="#publications" onclick="closeOverlays(false)">View all →</a>
     </div>
-    <div class="rep-list">${matched.slice(0, 8).map(p => `
+    <div class="rep-list">${matched.slice(0, 12).map(p => `
       <article class="rep-card">
         ${p.image ? `<div class="rep-thumb" data-lb-src="${esc(p.image)}" data-lb-cap="${esc(p.title)}"><img src="${esc(p.image)}" loading="lazy"></div>` : ''}
         <div style="flex:1;min-width:0;">
@@ -1026,7 +1031,7 @@ function openResearchModal(tr) {
             ${p.doi ? `<a class="doi-link" href="https://doi.org/${esc(normDoi(p.doi))}" target="_blank" rel="noopener">DOI ↗</a>` : ''}
           </div>
         </div>
-      </article>`).join('') || '<div class="empty">No linked publications yet.</div>'}</div>
+      </article>`).join('') || '<div class="empty">Upcoming research direction — future publications in this area will appear here automatically.</div>'}</div>
   `);
 }
 
@@ -1039,7 +1044,7 @@ function renderResearch() {
       <span class="r-num">${esc(tr.num)} · ${esc(tr.tag || '')}</span>
       <h3 class="r-title">${esc(tr.title)}</h3>
       <p class="r-desc">${esc(tr.detail)}</p>
-      <div class="r-link"><span>View related publications →</span><span class="badge">${cnt} papers</span></div>
+      <div class="r-link"><span>${cnt > 0 ? 'View related publications →' : 'View research direction →'}</span><span class="badge">${cnt > 0 ? cnt + ' papers' : 'Upcoming'}</span></div>
     </article>`;
   }).join('');
   document.querySelectorAll('#researchGrid .r-card').forEach(c => {
@@ -1325,16 +1330,24 @@ async function boot() {
     };
   }
   if (shResearch && shResearch.length) {
-    site.researchTracks = shResearch.map(r => ({
-      id: r.TrackID,
-      num: r.Num,
-      tag: r.Tag,
-      homeTitle: r.HomeTitle || r.Title,
-      homeDesc: r.HomeDesc || r.Detail,
-      title: r.Title,
-      detail: r.Detail,
-      keywords: String(r.Keywords || '').split(',').map(s => s.trim()).filter(Boolean),
-    }));
+    const LEGACY_FUTURE_SEEDS = new Set([
+      'te doping, multiredox, chemical bond, iodine, voltage hysteresis, hysteretic, redox, halogen, licl, lii, chalcogen, cationic',
+      'multiphysics, electro-chemo-mechanical, unified interplay, voltage hysteresis, kinetics, dft, mlip, modeling, inverse design'
+    ]);
+    site.researchTracks = shResearch.map(r => {
+      const rawKw = String(r.Keywords || '').trim();
+      const kws = LEGACY_FUTURE_SEEDS.has(rawKw.toLowerCase()) ? [] : rawKw.split(',').map(s => s.trim()).filter(Boolean);
+      return {
+        id: r.TrackID,
+        num: r.Num,
+        tag: r.Tag,
+        homeTitle: r.HomeTitle || r.Title,
+        homeDesc: r.HomeDesc || r.Detail,
+        title: r.Title,
+        detail: r.Detail,
+        keywords: kws,
+      };
+    });
   }
   state.site = site;
 
