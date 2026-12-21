@@ -1068,7 +1068,6 @@ function renderMembers() {
         <div class="pi-role">${esc(pi.role || 'Principal Investigator')}</div>
         <h2 class="pi-name">${esc(pi.name)}</h2>
         <p class="pi-pos">${esc(pi.title)} · ${esc(pi.affiliation)}</p>
-        ${pi.researchFocus ? `<p class="pi-focus"><strong>Research Focus:</strong> ${esc(pi.researchFocus)}</p>` : ''}
         <div class="pi-links">
           ${pi.email ? `<a class="chip-link" href="mailto:${esc(pi.email)}">✉ ${esc(pi.email)}</a>` : ''}
           ${pi.scholarUrl ? `<a class="chip-link" href="${esc(pi.scholarUrl)}" target="_blank" rel="noopener">Google Scholar ↗</a>` : ''}
