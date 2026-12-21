@@ -17,7 +17,8 @@ const IMG_DIR = path.join(DOCS_DIR, "img");
 const PUBS_PATH = path.join(DATA_DIR, "publications.json");
 const MEDIA_PATH = path.join(DATA_DIR, "media.json");
 const METRICS_PATH = path.join(DATA_DIR, "journal_metrics.json");
-const PUBS_HTML_PATH = path.join(DOCS_DIR, "index.html");
+const DOCS_DATA_DIR = path.join(DOCS_DIR, "data");
+const PUBS_HTML_PATH = path.join(DOCS_DIR, "publications.html");
 const MEDIA_HTML_PATH = path.join(DOCS_DIR, "media.html");
 const EDITOR_HTML_PATH = path.join(__dirname, "index.html");
 
@@ -420,6 +421,12 @@ function rebuildHtml() {
   const media = readJson(MEDIA_PATH, []);
   const metrics = readJson(METRICS_PATH, {});
   fs.mkdirSync(DOCS_DIR, { recursive: true });
+  fs.mkdirSync(DOCS_DATA_DIR, { recursive: true });
+  for (const f of fs.readdirSync(DATA_DIR)) {
+    if (f.endsWith(".json")) {
+      fs.copyFileSync(path.join(DATA_DIR, f), path.join(DOCS_DATA_DIR, f));
+    }
+  }
   fs.writeFileSync(PUBS_HTML_PATH, renderPublicationsHtml(pubs, metrics), "utf8");
   fs.writeFileSync(MEDIA_HTML_PATH, renderMediaHtml(media), "utf8");
 }

@@ -10,13 +10,15 @@ embedding in Google Sites.
 import html
 import json
 import re
+import shutil
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBS_PATH = ROOT / "data" / "publications.json"
 METRICS_PATH = ROOT / "data" / "journal_metrics.json"
-OUT_HTML = ROOT / "docs" / "index.html"
+DOCS_DATA_DIR = ROOT / "docs" / "data"
+OUT_HTML = ROOT / "docs" / "publications.html"
 
 # Verified OpenAlex Author ID & ORCID for Tae Hwa Hong (Kyung Hee University)
 OPENALEX_AUTHOR_ID = "A5000722816"
@@ -318,7 +320,13 @@ def main():
 
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
     OUT_HTML.write_text(render_html(pubs, metrics), encoding="utf-8")
-    print(f"Rendered {len(pubs)} publications ({added} new, {updated_doi} DOIs updated) -> {OUT_HTML}")
+
+    # Mirror all JSON data files into docs/data/ for the full GitHub Pages SPA
+    DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    for jf in (ROOT / "data").glob("*.json"):
+        shutil.copy2(jf, DOCS_DATA_DIR / jf.name)
+
+    print(f"Rendered {len(pubs)} publications ({added} new, {updated_doi} DOIs updated) -> {OUT_HTML} & {DOCS_DATA_DIR}")
 
 
 if __name__ == "__main__":

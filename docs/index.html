@@ -1,127 +1,1226 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ABC LAB — Publications</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      color: #111111;
-      background: #ffffff;
-      margin: 0;
-      padding: 4px 2px 24px 2px;
-      line-height: 1.6;
-    }
-    .year-header {
-      font-size: 22px;
-      font-weight: 900;
-      color: #111111;
-      border-bottom: 2px solid #111111;
-      padding-bottom: 4px;
-      margin: 26px 0 12px 0;
-    }
-    .pub-legend {
-      font-size: 13px;
-      color: #3f3f46;
-      background: #f4f4f5;
-      border-left: 3px solid #111111;
-      padding: 7px 12px;
-      margin: 4px 0 18px 0;
-      font-weight: 500;
-    }
-    .author-mark {
-      font-size: 0.78em;
-      font-weight: 700;
-      line-height: 0;
-      margin-left: 1px;
-    }
-    .year-header:first-child {
-      margin-top: 4px;
-    }
-    .pub-item {
-      padding: 10px 14px;
-      margin-bottom: 10px;
-      border-left: 3px solid #d4d4d8;
-      background: #fafafa;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .pub-item:hover {
-      border-left-color: #111111;
-      background: #f4f4f5;
-    }
-    .pub-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #111111;
-      margin-bottom: 3px;
-    }
-    .pub-authors {
-      font-size: 13.5px;
-      color: #3f3f46;
-      margin-bottom: 3px;
-    }
-    .pub-venue {
-      font-size: 13.5px;
-      color: #27272a;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 1px 8px;
-      border-radius: 10px;
-      margin-left: 6px;
-      background: #f4f4f5;
-      color: #18181b;
-      border: 1px solid #d4d4d8;
-    }
-    .badge-q1 {
-      background: #111111;
-      color: #ffffff;
-      border-color: #111111;
-    }
-    .doi-link {
-      font-size: 12px;
-      font-weight: 700;
-      color: #111111;
-      text-decoration: underline;
-      margin-left: 8px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABC LAB — Advanced Battery Chemistry Laboratory | Kyung Hee University</title>
+<link rel="icon" type="image/svg+xml" href="img/abc-lab-logo.svg">
+<meta name="description" content="Advanced Battery Chemistry Laboratory (ABC LAB) at Kyung Hee University. Metal-Chalcogen Chemistry, Solid-State Conversion, High-Valent Redox, Solvent-Free Dry-Electrode Process, and AI-Driven Multiscale Modeling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --surface-2: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ink: #111111;
+  --ink-muted: #3f3f46;
+  --ink-subtle: #71717a;
+  --radius: 8px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.08);
+  --nav-h: 64px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sticky Top Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid var(--border);
+  height: var(--nav-h);
+}
+.nav-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand-logo {
+  height: 36px;
+  width: 36px;
+  display: block;
+  flex-shrink: 0;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-mark { font-size: 19px; font-weight: 900; letter-spacing: 0.04em; color: var(--ink); }
+.brand-sub { font-size: 11px; font-weight: 500; color: var(--ink-subtle); letter-spacing: 0.02em; }
+
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  transition: all 0.14s ease;
+}
+.nav-links a:hover { color: var(--ink); background: var(--surface-2); }
+.nav-links a.active { color: #ffffff; background: var(--ink); }
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+/* Main Layout */
+main { flex: 1; }
+.page { display: none; padding: 34px 20px 64px; max-width: 1140px; margin: 0 auto; }
+.page.active { display: block; animation: fadeIn 0.18s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.page-title {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+/* Summary Bar + KPIs */
+.summary-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--ink);
+}
+.summary-sub {
+  font-size: 14px;
+  color: var(--ink-muted);
+  max-width: 680px;
+}
+.kpi-inline { display: flex; gap: 22px; flex-wrap: wrap; }
+.kpi-item { text-align: right; }
+.kpi-val { font-size: 22px; font-weight: 900; color: var(--ink); line-height: 1.1; }
+.kpi-lbl { font-size: 10.5px; font-weight: 700; color: var(--ink-subtle); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Home Hero Block (ABC LAB Monochrome Architectural Style) */
+.hero-block {
+  padding: 38px 36px 34px;
+  margin-bottom: 34px;
+  background: linear-gradient(135deg, #111111 0%, #1c1c20 100%);
+  color: #ffffff;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-block::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 240px;
+  height: 240px;
+  border: 2px solid rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+  margin-bottom: 10px;
+}
+.hero-title {
+  font-size: clamp(28px, 4.2vw, 42px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+.hero-desc {
+  font-size: 14.8px;
+  color: #d4d4d8;
+  max-width: 780px;
+  line-height: 1.68;
+  margin-bottom: 22px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-light {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 18px; border-radius: 6px;
+  background: #ffffff; color: #111111; font-size: 13.5px; font-weight: 700;
+  text-decoration: none; transition: opacity 0.15s;
+}
+.btn-light:hover { opacity: 0.9; }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 18px; border-radius: 6px;
+  background: transparent; color: #ffffff; border: 1px solid rgba(255,255,255,0.32);
+  font-size: 13.5px; font-weight: 700; text-decoration: none; transition: background 0.15s;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+/* Section Headers */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ink);
+}
+.section-head h2 { font-size: 20px; font-weight: 900; color: var(--ink); letter-spacing: -0.01em; }
+.cta-link {
+  font-size: 13px; font-weight: 700; color: var(--ink-muted);
+  text-decoration: none; cursor: pointer;
+}
+.cta-link:hover { color: var(--ink); text-decoration: underline; }
+
+/* Home 4-Column Research Pillars */
+.pillar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 36px; }
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 18px 16px 16px;
+  cursor: pointer;
+  transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+}
+.pillar-card:hover { transform: translateY(-3px); border-color: var(--ink); box-shadow: var(--shadow-md); }
+.pillar-num { font-size: 11px; font-weight: 900; color: var(--ink-subtle); letter-spacing: 0.08em; margin-bottom: 8px; }
+.pillar-title { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.34; margin-bottom: 8px; }
+.pillar-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.5; flex: 1; }
+.pillar-more {
+  margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--border);
+  font-size: 11.8px; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between;
+}
+
+/* Home Dual Carousels */
+.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 32px; }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px 18px;
+  display: flex;
+  flex-direction: column;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1.5px solid var(--ink);
+}
+.panel-head h2 { font-size: 17.5px; font-weight: 900; color: var(--ink); }
+
+.carousel {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.car-media {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.car-media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4px; }
+.car-pub-graphic {
+  width: 100%; height: 100%; padding: 18px 22px;
+  background: var(--surface);
+  display: flex; flex-direction: column; justify-content: center; gap: 8px;
+}
+.car-pub-journal { font-size: 13px; font-weight: 700; font-style: italic; color: var(--ink); }
+.car-pub-title-big {
+  font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.42;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.car-pub-authors {
+  font-size: 12.5px; color: var(--ink-muted);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.car-nav-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: rgba(255,255,255,0.94);
+  color: var(--ink); font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08); transition: all 0.14s;
+}
+.car-nav-btn:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.car-prev { left: 10px; }
+.car-next { right: 10px; }
+.car-body { padding: 14px 16px 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.car-meta { font-size: 12px; color: var(--ink-subtle); margin-bottom: 5px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.car-accent { font-weight: 700; color: var(--ink); }
+.car-title {
+  font-size: 14.8px; font-weight: 700; color: var(--ink); line-height: 1.44; margin-bottom: 10px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.car-title a { color: inherit; text-decoration: none; }
+.car-title a:hover { text-decoration: underline; }
+.car-dots { display: flex; align-items: center; justify-content: center; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); }
+.car-dot { width: 7px; height: 7px; border-radius: 999px; border: none; background: var(--border-strong); cursor: pointer; padding: 0; transition: all 0.18s; }
+.car-dot.active { width: 22px; background: var(--ink); }
+
+/* Home News Banner */
+.news-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--ink);
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+.news-box h3 { font-size: 16px; font-weight: 900; margin-bottom: 10px; }
+.news-box ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink-muted); }
+.news-box li { padding-left: 14px; position: relative; }
+.news-box li::before { content: "▪"; position: absolute; left: 0; color: var(--ink); font-size: 11px; top: 2px; }
+
+/* Toolbar, Filter Tabs, Search */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab-btn {
+  font-family: inherit; font-size: 12.8px; font-weight: 700;
+  padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border-strong);
+  background: #ffffff; color: var(--ink-muted); cursor: pointer; transition: all 0.14s;
+}
+.tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+.tab-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+.search-box { position: relative; min-width: 220px; flex: 0 1 300px; }
+.search-box input {
+  width: 100%; font-family: inherit; font-size: 13px;
+  padding: 8px 12px 8px 34px; border: 1px solid var(--border-strong);
+  border-radius: 999px; outline: none; background: var(--surface); color: var(--ink);
+}
+.search-box input:focus { border-color: var(--ink); background: #ffffff; }
+.search-box svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: var(--ink-subtle); }
+
+/* Year Heading */
+.year-heading { display: flex; align-items: center; gap: 10px; margin: 28px 0 14px; }
+.year-heading:first-child { margin-top: 4px; }
+.year-heading h2 { font-size: 21px; font-weight: 900; color: var(--ink); }
+.year-line { flex: 1; height: 1.5px; background: var(--border); }
+.year-count {
+  font-size: 11.5px; font-weight: 700;
+  background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--ink);
+  padding: 2px 9px; border-radius: 999px;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+}
+.badge-q1, .badge-dark {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+/* Research Cards */
+.research-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.r-card {
+  display: flex; flex-direction: column; background: #ffffff;
+  border: 1px solid var(--border); border-left: 4px solid var(--ink);
+  border-radius: var(--radius); padding: 22px 24px; cursor: pointer;
+  transition: transform 0.16s, box-shadow 0.16s, background 0.16s;
+}
+.r-card:hover { transform: translateY(-3px); background: var(--surface); box-shadow: var(--shadow-md); }
+.r-num { font-size: 11.5px; font-weight: 900; color: var(--ink-subtle); letter-spacing: 0.08em; margin-bottom: 8px; }
+.r-title { font-size: 19px; font-weight: 900; color: var(--ink); line-height: 1.32; margin-bottom: 10px; }
+.r-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.62; flex: 1; margin-bottom: 16px; }
+.r-link {
+  padding-top: 12px; border-top: 1px solid var(--border);
+  font-size: 12.5px; font-weight: 700; color: var(--ink);
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+/* Members / PI */
+.pi-card {
+  display: flex; gap: 28px; padding: 28px; background: var(--surface);
+  border: 1px solid var(--border); border-left: 4px solid var(--ink);
+  border-radius: 10px; margin-bottom: 26px; align-items: flex-start;
+}
+.pi-photo {
+  flex: 0 0 186px; width: 186px; height: 228px; border-radius: 8px;
+  object-fit: contain; background: #ffffff; padding: 4px; border: 1px solid var(--border);
+}
+.pi-info { flex: 1; min-width: 0; }
+.pi-role { font-size: 11.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-subtle); margin-bottom: 4px; }
+.pi-name { font-size: 28px; font-weight: 900; margin-bottom: 4px; letter-spacing: -0.01em; }
+.pi-pos { font-size: 14px; color: var(--ink-muted); margin-bottom: 6px; font-weight: 500; }
+.pi-focus { font-size: 13.5px; color: var(--ink); margin-bottom: 14px; }
+.pi-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 12.5px; }
+.chip-link {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
+  background: #ffffff; border: 1px solid var(--border-strong); color: var(--ink); text-decoration: none; font-weight: 700;
+  cursor: pointer; font-family: inherit; font-size: 12.5px;
+}
+.chip-link:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.pi-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.pi-col h4 { font-size: 11.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; color: var(--ink); }
+.pi-col ul { list-style: none; font-size: 13px; color: var(--ink-muted); }
+.pi-col li { margin-bottom: 5px; padding-left: 11px; position: relative; line-height: 1.5; }
+.pi-col li::before { content: "·"; position: absolute; left: 0; font-weight: 900; color: var(--ink); }
+
+.member-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.member-card {
+  background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+  transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+}
+.member-card:hover { transform: translateY(-3px); border-color: var(--ink); box-shadow: var(--shadow-md); }
+.member-photo-wrap {
+  width: 100%; height: 220px; background: var(--surface); padding: 8px;
+  border-bottom: 1px solid var(--border); position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.member-photo-wrap img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px; }
+.role-badge {
+  position: absolute; top: 10px; left: 10px; font-size: 11px; font-weight: 700;
+  background: #111111; color: #ffffff; padding: 3px 9px; border-radius: 999px;
+}
+.member-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; }
+.member-name { font-size: 17px; font-weight: 700; margin-bottom: 2px; }
+.member-degree { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 4px; }
+.member-interest { font-size: 13px; color: var(--ink-muted); line-height: 1.46; margin-bottom: 8px; flex: 1; }
+.member-more { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--ink); }
+
+.recruit-banner {
+  background: var(--surface); border: 1px dashed var(--border-strong);
+  border-radius: 8px; padding: 20px 24px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 14px;
+}
+.recruit-banner p { font-size: 14px; color: var(--ink-muted); }
+
+/* Publications */
+.selected-box {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--ink);
+  border-radius: 8px; padding: 16px 20px; margin-bottom: 24px;
+}
+.selected-box h3 { font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+.pub-legend {
+  font-size: 13px; color: var(--ink-muted); background: var(--surface-2);
+  border-left: 3px solid var(--ink); padding: 8px 14px; margin-bottom: 16px;
+  font-weight: 500; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+.author-mark { font-size: 0.78em; font-weight: 700; line-height: 0; margin-left: 1px; }
+
+.pub-list { display: flex; flex-direction: column; gap: 10px; }
+.pub-card {
+  display: flex; gap: 16px; padding: 14px 16px;
+  border: 1px solid var(--border); border-left: 3px solid var(--border-strong);
+  border-radius: 6px; background: var(--surface); align-items: flex-start;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.pub-card:hover { border-left-color: var(--ink); background: var(--surface-2); box-shadow: var(--shadow-sm); }
+.pub-card.is-selected { background: #ffffff; border-left: 3px solid var(--ink); }
+.pub-thumb {
+  flex: 0 0 156px; width: 156px; height: 108px; border-radius: 6px; border: 1px solid var(--border);
+  background: #ffffff; display: flex; align-items: center; justify-content: center; cursor: zoom-in; padding: 4px;
+}
+.pub-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.pub-body { flex: 1; min-width: 0; }
+.pub-title { font-size: 15.2px; font-weight: 700; color: var(--ink); margin-bottom: 4px; line-height: 1.44; }
+.pub-title a { color: inherit; text-decoration: none; }
+.pub-title a:hover { text-decoration: underline; }
+.pub-authors { font-size: 13.5px; color: var(--ink-muted); margin-bottom: 5px; line-height: 1.5; }
+.pub-authors strong { color: var(--ink); font-weight: 700; }
+.pub-venue { font-size: 13.5px; color: #27272a; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.doi-link {
+  font-size: 12px; font-weight: 700; color: var(--ink); text-decoration: underline; margin-left: 4px;
+}
+
+/* Media */
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+.media-card {
+  background: #ffffff; border: 1px solid var(--border); border-left: 3px solid var(--border-strong);
+  border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+  transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+}
+.media-card:hover { transform: translateY(-3px); border-left-color: var(--ink); box-shadow: var(--shadow-md); }
+.media-thumb {
+  width: 100%; height: 196px; background: #ffffff; padding: 8px;
+  border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+}
+.media-thumb img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4px; }
+.media-body { padding: 15px 18px 18px; flex: 1; display: flex; flex-direction: column; }
+.media-meta { font-size: 12.2px; color: var(--ink-subtle); margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.media-date { font-weight: 700; color: var(--ink); }
+.media-title { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.46; margin-bottom: 12px; flex: 1; word-break: keep-all; }
+.media-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.article-pill {
+  font-size: 12px; font-weight: 700; color: var(--ink); background: var(--surface-2);
+  border: 1px solid var(--border-strong); text-decoration: none; padding: 4px 11px; border-radius: 999px;
+}
+.article-pill:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; align-items: stretch; }
+.contact-card {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--ink);
+  border-radius: 10px; padding: 26px;
+}
+.contact-card h3 { font-size: 20px; font-weight: 900; margin-bottom: 12px; }
+.contact-card p { font-size: 14px; color: var(--ink-muted); margin-bottom: 18px; line-height: 1.68; }
+.contact-list { list-style: none; font-size: 13.8px; }
+.contact-list li { padding: 9px 0; border-top: 1px solid var(--border); display: flex; gap: 12px; }
+.contact-list strong { flex: 0 0 92px; color: var(--ink); }
+.map-frame { width: 100%; min-height: 360px; border: 1px solid var(--border); border-radius: 10px; }
+
+/* Modals & Lightbox */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(17,17,17,0.62); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
+.modal-backdrop.open { display: flex; }
+.modal { background: #ffffff; border-radius: 10px; max-width: 820px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.28); position: relative; }
+.modal-close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-2); cursor: pointer; font-size: 18px; color: var(--ink); }
+.modal-close:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.modal-sec { margin-top: 18px; }
+.modal-sec h4 { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; color: var(--ink); }
+.rep-list { display: flex; flex-direction: column; gap: 10px; }
+.rep-card { padding: 12px 14px; border: 1px solid var(--border); border-left: 3px solid var(--ink); border-radius: 6px; background: var(--surface); }
+
+/* Footer */
+.site-footer {
+  border-top: 1.5px solid var(--border);
+  background: var(--surface);
+  padding: 24px 20px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+.site-footer strong { color: var(--ink); }
+
+.loading, .empty { text-align: center; padding: 40px 16px; color: var(--ink-subtle); font-size: 13.5px; }
+
+@media (max-width: 960px) {
+  .pillar-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 780px) {
+  .brand-sub { display: none; }
+  .menu-toggle { display: block; }
+  .nav-links {
+    display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+    background: #ffffff; border-bottom: 1.5px solid var(--border);
+    flex-direction: column; padding: 12px 20px 18px; align-items: stretch; gap: 4px;
+  }
+  .nav-links.open { display: flex; }
+  .hero-block { padding: 28px 22px 24px; }
+  .pillar-grid, .home-grid, .research-grid, .contact-grid, .pi-cols { grid-template-columns: 1fr; }
+  .pi-card, .pub-card { flex-direction: column; }
+  .pub-thumb { width: 100%; height: 160px; flex: none; }
+}
+</style>
 </head>
 <body>
-<div class="pub-legend"><sup class="author-mark">†</sup> These authors contributed equally &nbsp;&nbsp;|&nbsp;&nbsp; <sup class="author-mark">*</sup> Corresponding author</div>
-<h2 class="year-header">2026</h2>
-<div class="pub-item"><div class="pub-title">[22] Polarity–rigidity coupling enables water-programmable transient adhesives with reprocessability and biodegradability</div><div class="pub-authors">Y Choi, LH Seung, Y Lee, S Baik, Y Na, <strong>TH Hong</strong>, SM Ko, G Shin, JT Lee, H Kim<sup class="author-mark">*</sup>, S Lee<sup class="author-mark">*</sup>, SY Hwang<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Chemical Engineering Journal</em></strong>, 184842 (2026) <span class="badge badge-q1">IF: 12.5 | JCR Top 4.5% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1016/j.cej.2026.184842" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[21] Decelerating in-situ polymerization kinetics for integrated quasi-solid-state lithium metal batteries</div><div class="pub-authors">JS Lee, <strong>TH Hong</strong>, S Song, YH Lee, DJ Kim, SY Kim, KC Kim<sup class="author-mark">*</sup>, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Chemical Engineering Journal</em></strong>, 181485 (2026) <span class="badge badge-q1">IF: 12.5 | JCR Top 4.5% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1016/j.cej.2026.181485" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[20] Enhancing the performance of plant-based supercapacitors with CRISPR-Cas9 gene editing technology</div><div class="pub-authors">H Jang, <strong>TH Hong</strong>, DJ Kim, HA Jang, YH Lee, HW Jung, D Choi<sup class="author-mark">*</sup>, JH Ko<sup class="author-mark">*</sup>, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Journal of Energy Storage</em></strong>, 168, 122635 (2026) <span class="badge badge-q1">IF: 10.7 | JCR Top 12.0% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1016/j.est.2026.122635" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[19] Dry-process-driven aligned architecture in all-fibrous SPAN dry-electrode for high-energy lithium–sulfur batteries</div><div class="pub-authors">DJ Kim<sup class="author-mark">†</sup>, <strong>TH Hong</strong><sup class="author-mark">†</sup>, N Kim, SY Kim, F Wu<sup class="author-mark">*</sup>, SY Hwang<sup class="author-mark">*</sup>, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Materials Today</em></strong>, 96, 103332 (2026) <span class="badge badge-q1">IF: 24.1 | JCR Top 3.0% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1016/j.mattod.2026.103332" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[18] Harnessing hydrogen-bonding interactions via copolymer-grafted CNT percolation network for integrated silicon anode</div><div class="pub-authors">JS Lee<sup class="author-mark">†</sup>, SY Kim<sup class="author-mark">†</sup>, YY Ju, SM Ko, <strong>TH Hong</strong>, DJ Kim, D Lee<sup class="author-mark">*</sup>, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>SSRN Preprint</em></strong>, 7320215 (2026) <a class="doi-link" href="https://doi.org/10.2139/ssrn.7320215" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<h2 class="year-header">2025</h2>
-<div class="pub-item"><div class="pub-title">[17] Synergistic dual-additive engineering in composite-polymer-electrolyte empowering long-lifespan all-solid-state Li–Se batteries</div><div class="pub-authors">JS Lee<sup class="author-mark">†</sup>, HW Jung<sup class="author-mark">†</sup>, <strong>TH Hong</strong>, JS Lee, JD Kim, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Journal of Materials Chemistry A</em></strong>, 13 (41), 35566–35574 (2025) <span class="badge badge-q1">IF: 9.2 | JCR Top 17.4% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1039/d5ta03788c" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[16] Harnessing iodine doping to unlock high-loading SPAN dry-electrode for practical Li–S batteries</div><div class="pub-authors">DJ Kim<sup class="author-mark">†</sup>, HW Jung<sup class="author-mark">†</sup>, <strong>TH Hong</strong>, SM Ko, JS Lee, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Energy Storage Materials</em></strong>, 104682 (2025) <span class="badge badge-q1">IF: 19.3 | JCR Top 4.0% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1016/j.ensm.2025.104682" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[15] Understanding Microstructure Formation in Lignocellulosic-Biomass-Derived Hard Carbon Anode Via Crispr–Cas9 Engineering</div><div class="pub-authors"><strong>TH Hong</strong><sup class="author-mark">†</sup>, H Jang<sup class="author-mark">†</sup>, H Jin, HA Jang, DJ Kim, YH Lee, S Pyo, J Choi, D Choi<sup class="author-mark">*</sup>, JH Ko<sup class="author-mark">*</sup>, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Materials Today</em></strong> (2025) <span class="badge badge-q1">IF: 24.1 | JCR Top 3.0% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1016/j.mattod.2025.07.018" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[14] Solvent-Free Dry-Process Enabling High-Areal Loading Selenium-Doped SPAN Cathodes Toward Practical Lithium-Sulfur Batteries</div><div class="pub-authors">DJ Kim<sup class="author-mark">†</sup>, <strong>TH Hong</strong><sup class="author-mark">†</sup>, JS Lee, HW Jung, YH Lee, HY Jung, H Jang, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Small</em></strong>, e2503037 (2025) <span class="badge badge-q1">IF: 11.8 | JCR Top 8.4% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1002/smll.202503037" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[13] Unveiling the role of ring-structured organosulfur additives in solid-state electrolytes for all-solid-state lithium metal batteries</div><div class="pub-authors">JS Lee<sup class="author-mark">†</sup>, <strong>TH Hong</strong><sup class="author-mark">†</sup>, DJ Kim, HW Jung, HY Jung, S Moon, J You<sup class="author-mark">*</sup>, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Chemical Engineering Journal</em></strong>, 509, 160988 (2025) <span class="badge badge-q1">IF: 12.5 | JCR Top 4.5% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1016/j.cej.2025.160988" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[12] Facile preparation of sulfur-rich carbon anodes from rubber scraps for lithium-ion batteries</div><div class="pub-authors">H Jin<sup class="author-mark">†</sup>, HY Jung<sup class="author-mark">†</sup>, Y Lee, G Cho, H Jang, <strong>TH Hong</strong>, JT Lee<sup class="author-mark">*</sup>, D Choi<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Applied Surface Science</em></strong>, 694, 162732 (2025) <span class="badge badge-q1">IF: 6.6 | JCR Top 19.8% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1016/j.apsusc.2025.162732" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[11] Electro-Chemo-Mechanical Domain to Enable Less Hysteretic Fast-Charging</div><div class="pub-authors">W Min<sup class="author-mark">†</sup>, <strong>TH Hong</strong><sup class="author-mark">†</sup>, J Hwang, YH Lee, J Kee, DJ Kim, JT Lee<sup class="author-mark">*</sup>, D Kim<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Advanced Functional Materials</em></strong>, 35 (8), 2415619 (2025) <span class="badge badge-q1">IF: 19.9 | JCR Top 4.1% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1002/adfm.202415619" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[10] Solvent-free dry-process for developing high-performance lithium–sulfur batteries</div><div class="pub-authors"><strong>TH Hong</strong>, DJ Kim, SM Ko, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Korean Journal of Chemical Engineering</em></strong>, 42 (7), 1475–1490 (2025) <span class="badge">IF: 3.4 | JCR Q2</span> <a class="doi-link" href="https://doi.org/10.1007/s11814-025-00408-1" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[9] An architecting binder derived from Antarctic red algae to accelerate sulfur redox kinetics in Li–S batteries</div><div class="pub-authors">HY Jung<sup class="author-mark">†</sup>, HW Jung<sup class="author-mark">†</sup>, MH Koo<sup class="author-mark">†</sup>, <strong>TH Hong</strong>, DJ Kim, JS Lee, YH Lee, H Jang, JH Kim, S Kim, EJ Heo, S Lee<sup class="author-mark">*</sup>, UJ Youn<sup class="author-mark">*</sup>, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Materials Today</em></strong>, 83, 231–241 (2025) <span class="badge badge-q1">IF: 24.1 | JCR Top 3.0% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1016/j.mattod.2025.01.006" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<h2 class="year-header">2024</h2>
-<div class="pub-item"><div class="pub-title">[8] Compositional engineering of composite polymer electrolytes for all solid-state batteries to simultaneously improve reaction kinetics and long-term stability</div><div class="pub-authors">JD Kim, <strong>TH Hong</strong>, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Journal of Power Sources</em></strong>, 593, 233982 (2024) <span class="badge badge-q1">IF: 8.4 | JCR Top 15.9% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1016/j.jpowsour.2023.233982" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[7] Integration of a composite polymer electrolyte and Se/C cathodes toward high-performance all-solid-state Li–Se batteries</div><div class="pub-authors"><strong>TH Hong</strong><sup class="author-mark">†</sup>, JD Kim<sup class="author-mark">†</sup>, JS Lee, Y Choi, HY Jung, YH Lee, SY Hwang<sup class="author-mark">*</sup>, KS Eom<sup class="author-mark">*</sup>, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Journal of Materials Chemistry A</em></strong>, 12 (4), 1998–2003 (2024) <span class="badge badge-q1">IF: 9.2 | JCR Top 17.4% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1039/d3ta06151e" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<h2 class="year-header">2023</h2>
-<div class="pub-item"><div class="pub-title">[6] Operational strategy for multiredox-reaction electrodes for long-lifespan Na-ion hybrid capacitors</div><div class="pub-authors"><strong>TH Hong</strong><sup class="author-mark">†</sup>, JD Kim<sup class="author-mark">†</sup>, W Kang, YH Lee, C Jo<sup class="author-mark">*</sup>, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Chemical Engineering Journal</em></strong>, 475, 146132 (2023) <span class="badge badge-q1">IF: 12.5 | JCR Top 4.5% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1016/j.cej.2023.146132" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[5] Unified Interplay of Chemical Bond and Solid-State Kinetics in Lithium–Sulfur Batteries</div><div class="pub-authors"><strong>TH Hong</strong><sup class="author-mark">†</sup>, W Min<sup class="author-mark">†</sup>, G Choi, JD Kim, JT Lee<sup class="author-mark">*</sup>, D Kim<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Advanced Energy Materials</em></strong>, 2300636 (2023) <span class="badge badge-q1">IF: 25.5 | JCR Top 3.0% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1002/aenm.202300636" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[4] Multiphysics factor facilitating fast reaction kinetics for high-power-density Li–Se batteries</div><div class="pub-authors"><strong>TH Hong</strong><sup class="author-mark">†</sup>, J Kee<sup class="author-mark">†</sup>, H Jang, D Kwon, D Kim<sup class="author-mark">*</sup>, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Journal of Alloys and Compounds</em></strong>, 169789 (2023) <span class="badge badge-q1">IF: 6.7 | JCR Top 11.3% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1016/j.jallcom.2023.169789" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<h2 class="year-header">2022</h2>
-<div class="pub-item"><div class="pub-title">[3] Deciphering enhanced solid-state kinetics of Li–S batteries via Te doping</div><div class="pub-authors"><strong>TH Hong</strong><sup class="author-mark">†</sup>, JY Kee<sup class="author-mark">†</sup>, D Kwon, S Park, D Kim<sup class="author-mark">*</sup>, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>ACS Applied Energy Materials</em></strong>, 5 (10), 12583–12591 (2022) <span class="badge badge-q1">IF: 5.5 | JCR Top 25.0% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1021/acsaem.2c02221" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[2] Sustainable Starfish-Derived N-Doped Porous Carbon for High-Performance Electric Double Layer Capacitors</div><div class="pub-authors"><strong>TH Hong</strong><sup class="author-mark">†</sup>, YH Lee<sup class="author-mark">†</sup>, H Jang, JT Lee<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>Journal of The Electrochemical Society</em></strong>, 169 (8), 080517 (2022) <span class="badge">IF: 3.5 | JCR Q2</span> <a class="doi-link" href="https://doi.org/10.1149/1945-7111/ac86a9" target="_blank" rel="noopener">DOI ↗</a></div></div>
-<div class="pub-item"><div class="pub-title">[1] Understanding Voltage Hysteresis for High-Energy-Density Li–S Batteries</div><div class="pub-authors">S Park<sup class="author-mark">†</sup>, <strong>TH Hong</strong><sup class="author-mark">†</sup>, D Kwon, JT Lee<sup class="author-mark">*</sup>, D Kim<sup class="author-mark">*</sup></div><div class="pub-venue"><strong><em>ACS Applied Energy Materials</em></strong>, 5 (4), 5219–5226 (2022) <span class="badge badge-q1">IF: 5.5 | JCR Top 25.0% (Q1)</span> <a class="doi-link" href="https://doi.org/10.1021/acsaem.2c00581" target="_blank" rel="noopener">DOI ↗</a></div></div>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="#home">
+      <img class="brand-logo" src="img/abc-lab-logo.svg" alt="ABC LAB">
+      <div class="brand-text">
+        <span class="brand-mark">ABC LAB</span>
+        <span class="brand-sub">Advanced Battery Chemistry Laboratory</span>
+      </div>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" data-page="home">Home</a>
+      <a href="#research" data-page="research">Research</a>
+      <a href="#members" data-page="members">Members</a>
+      <a href="#publications" data-page="publications">Publications</a>
+      <a href="#media" data-page="media">Media</a>
+      <a href="#contact" data-page="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="page active" id="page-home">
+    <div class="hero-block">
+      <div class="hero-kicker" id="heroKicker">Advanced Battery Chemistry Laboratory · Kyung Hee University</div>
+      <h1 class="hero-title" id="heroTitle">Metal-Chalcogen Chemistry &amp; Beyond Conventional Redox</h1>
+      <p class="hero-desc" id="heroDesc"></p>
+      <div class="hero-actions">
+        <a class="btn-light" href="#research">Explore Research →</a>
+        <a class="btn-ghost" href="#publications">Publications</a>
+        <a class="btn-ghost" href="#contact">Join ABC LAB</a>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Research Highlights</h2>
+      <a class="cta-link" href="#research">View Details →</a>
+    </div>
+    <div class="pillar-grid" id="homePillars"></div>
+
+    <div class="home-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Recent Publications</h2>
+          <a class="cta-link" href="#publications">View all →</a>
+        </div>
+        <div id="homePubCarousel"><div class="loading">Loading...</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Latest Media</h2>
+          <a class="cta-link" href="#media">View all →</a>
+        </div>
+        <div id="homeMediaCarousel"><div class="loading">Loading...</div></div>
+      </div>
+    </div>
+
+    <div class="news-box">
+      <h3 id="newsTitle">News &amp; Openings</h3>
+      <ul id="newsList"></ul>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="page" id="page-research">
+    <h1 class="page-title">Research</h1>
+    <div class="summary-bar">
+      <p class="summary-sub" id="researchSlogan">Metal-Chalcogen Chemistry &amp; Beyond Conventional Redox — click any track to view detailed scope and linked publications.</p>
+      <div class="kpi-inline">
+        <div class="kpi-item"><div class="kpi-val" id="kpiTracks">4</div><div class="kpi-lbl">Research Tracks</div></div>
+      </div>
+    </div>
+    <div class="research-grid" id="researchGrid"><div class="loading">Loading research areas...</div></div>
+  </section>
+
+  <!-- MEMBERS -->
+  <section class="page" id="page-members">
+    <h1 class="page-title">Members</h1>
+    <div class="summary-bar">
+      <p class="summary-sub">Principal Investigator and researchers at Advanced Battery Chemistry Laboratory (ABC LAB), Kyung Hee University.</p>
+      <div class="kpi-inline">
+        <div class="kpi-item"><div class="kpi-val" id="kpiPiPubs">—</div><div class="kpi-lbl">Publications</div></div>
+        <div class="kpi-item"><div class="kpi-val" id="kpiPiFirst">—</div><div class="kpi-lbl">1st Author</div></div>
+      </div>
+    </div>
+    <div id="membersContainer"><div class="loading">Loading members...</div></div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section class="page" id="page-publications">
+    <h1 class="page-title">Publications</h1>
+    <div class="summary-bar">
+      <p class="summary-sub">Peer-reviewed journal articles and preprints by ABC LAB. <a id="pubScholarLink" href="https://scholar.google.com/citations?user=u9vgs_wAAAAJ&hl=ko" target="_blank" rel="noopener" style="color:#111;font-weight:700;margin-left:6px;">Google Scholar ↗</a></p>
+      <div class="kpi-inline">
+        <div class="kpi-item"><div class="kpi-val" id="kpiPubTotal">—</div><div class="kpi-lbl">Total</div></div>
+        <div class="kpi-item"><div class="kpi-val" id="kpiPubFirst">—</div><div class="kpi-lbl">1st Author</div></div>
+        <div class="kpi-item"><div class="kpi-val" id="kpiPubQ1">—</div><div class="kpi-lbl">JCR Q1</div></div>
+        <div class="kpi-item"><div class="kpi-val" id="kpiPubLatest">—</div><div class="kpi-lbl">Latest</div></div>
+      </div>
+    </div>
+
+    <div id="selectedPubsWrap"></div>
+
+    <div class="toolbar">
+      <div class="tabs" id="pubTabs"></div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="pubSearch" placeholder="Search title, author, journal, DOI...">
+      </div>
+    </div>
+    <div class="pub-legend">
+      <span><sup class="author-mark">†</sup> These authors contributed equally &nbsp;&nbsp;|&nbsp;&nbsp; <sup class="author-mark">*</sup> Corresponding author</span>
+      <span id="pubCount">Loading...</span>
+    </div>
+    <div id="pubContainer"><div class="loading">Loading publications...</div></div>
+  </section>
+
+  <!-- MEDIA -->
+  <section class="page" id="page-media">
+    <h1 class="page-title">Media</h1>
+    <div class="summary-bar">
+      <p class="summary-sub">Press coverage, awards, and university news featuring ABC LAB.</p>
+      <div class="kpi-inline">
+        <div class="kpi-item"><div class="kpi-val" id="kpiMediaTotal">—</div><div class="kpi-lbl">Articles</div></div>
+        <div class="kpi-item"><div class="kpi-val" id="kpiMediaLatest">—</div><div class="kpi-lbl">Latest</div></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="tabs" id="mediaTabs"></div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="mediaSearch" placeholder="Search press articles, outlets, tags...">
+      </div>
+    </div>
+    <div id="mediaContainer"><div class="loading">Loading press &amp; media...</div></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page" id="page-contact">
+    <h1 class="page-title">Contact</h1>
+    <div class="summary-bar">
+      <p class="summary-sub">Join Advanced Battery Chemistry Laboratory (ABC LAB) at Kyung Hee University.</p>
+    </div>
+    <div class="contact-grid" id="contactGrid"><div class="loading">Loading contact info...</div></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div><strong>ABC LAB — Advanced Battery Chemistry Laboratory</strong> · Kyung Hee University</div>
+  <div>Contact: <a href="mailto:opqr9681@khu.ac.kr" style="color:inherit;font-weight:700;">opqr9681@khu.ac.kr</a></div>
+</footer>
+
+<!-- Shared Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="modal-backdrop" id="lbBackdrop" style="cursor:zoom-out;">
+  <div style="background:#fff;border-radius:10px;padding:16px;max-width:860px;max-height:88vh;text-align:center;">
+    <img id="lbImg" src="" alt="Figure" style="max-width:100%;max-height:74vh;object-fit:contain;border-radius:6px;">
+    <div id="lbCap" style="margin-top:10px;font-size:13.5px;font-weight:700;"></div>
+  </div>
+</div>
+
+<script>
+const PAGES = ['home', 'research', 'members', 'publications', 'media', 'contact'];
+let state = { site: null, members: null, pubs: [], media: [], metrics: {}, metricsLc: {} };
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function normDoi(d) {
+  return String(d || '').toLowerCase().trim().replace(/^https?:\/\/doi\.org\//, '');
+}
+function boldPi(authors) {
+  return esc(authors)
+    .replace(/\b(TH Hong|T Hong|Tae Hwa Hong)\b/g, '<strong>$1</strong>')
+    .replace(/[†‡]/g, '<sup class="author-mark">†</sup>')
+    .replace(/\*/g, '<sup class="author-mark">*</sup>');
+}
+function isPiFirstAuthor(authors) {
+  const parts = String(authors || '').split(',').map(s => s.trim()).filter(Boolean);
+  const idx = parts.findIndex(p => /\b(TH Hong|T Hong|Tae Hwa Hong)\b/i.test(p));
+  if (idx === -1) return false;
+  return idx === 0 || /[†‡]/.test(parts[idx]);
+}
+function getMetricBadge(journal) {
+  const m = state.metricsLc[String(journal || '').trim().toLowerCase()];
+  if (!m || (!m.if && !m.jcr)) return '';
+  const parts = [];
+  if (m.if) parts.push('IF: ' + esc(m.if));
+  if (m.jcr) parts.push(esc(m.jcr));
+  const cls = (m.jcr || '').includes('Q1') ? 'badge badge-q1' : 'badge';
+  return `<span class="${cls}">${parts.join(' | ')}</span>`;
+}
+function matchTrackPubs(track) {
+  const kws = (track.keywords || []).map(k => k.toLowerCase());
+  return state.pubs.filter(p => {
+    const hay = `${p.title || ''} ${p.journal || ''}`.toLowerCase();
+    return kws.some(kw => hay.includes(kw));
+  });
+}
+
+// Router
+function showPage(name) {
+  const target = PAGES.includes(name) ? name : 'home';
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + target));
+  document.querySelectorAll('#navLinks a').forEach(a => a.classList.toggle('active', a.dataset.page === target));
+  document.getElementById('navLinks').classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+window.addEventListener('hashchange', () => showPage(location.hash.replace('#', '')));
+document.getElementById('menuToggle').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+showPage(location.hash.replace('#', '') || 'home');
+
+// Modal & Lightbox with ESC + Mobile Back
+let modalOpenState = false;
+function closeOverlays(fromPopState) {
+  const m = document.getElementById('modalBackdrop');
+  const lb = document.getElementById('lbBackdrop');
+  const wasOpen = m.classList.contains('open') || lb.classList.contains('open');
+  m.classList.remove('open');
+  lb.classList.remove('open');
+  if (!fromPopState && wasOpen && modalOpenState) {
+    modalOpenState = false;
+    if (history.state && history.state.abcOverlay) history.back();
+  } else if (fromPopState) {
+    modalOpenState = false;
+  }
+}
+function pushOverlayState() {
+  if (!modalOpenState) {
+    history.pushState({ abcOverlay: true }, '', location.href);
+    modalOpenState = true;
+  }
+}
+function openModal(html) {
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modalBackdrop').classList.add('open');
+  pushOverlayState();
+}
+document.getElementById('modalClose').onclick = () => closeOverlays(false);
+document.getElementById('modalBackdrop').onclick = e => { if (e.target.id === 'modalBackdrop') closeOverlays(false); };
+document.getElementById('lbBackdrop').onclick = () => closeOverlays(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOverlays(false); });
+window.addEventListener('popstate', () => {
+  if (document.getElementById('modalBackdrop').classList.contains('open') || document.getElementById('lbBackdrop').classList.contains('open')) {
+    closeOverlays(true);
+  }
+});
+
+// Carousel Helper
+function mountCarousel(containerId, slides, intervalMs) {
+  const el = document.getElementById(containerId);
+  if (!slides.length) { el.innerHTML = '<div class="empty">No items available.</div>'; return; }
+  let idx = 0, timer = null;
+  function render() {
+    const s = slides[idx];
+    const mediaHtml = s.img
+      ? `<img src="${esc(s.img)}" alt="${esc(s.title)}">`
+      : `<div class="car-pub-graphic">
+           <div class="car-pub-journal">${esc(s.metaAccent)} ${s.badge || ''}</div>
+           <div class="car-pub-title-big">${esc(s.title)}</div>
+           <div class="car-pub-authors">${s.authorsHtml || ''}</div>
+         </div>`;
+    const tHtml = s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title);
+    el.innerHTML = `<div class="carousel">
+      <div class="car-media">
+        ${mediaHtml}
+        ${slides.length > 1 ? '<button class="car-nav-btn car-prev" aria-label="Previous">‹</button><button class="car-nav-btn car-next" aria-label="Next">›</button>' : ''}
+      </div>
+      <div class="car-body">
+        <div>
+          <div class="car-meta"><span class="car-accent">${esc(s.metaAccent)}</span>${s.metaRest ? ' · ' + esc(s.metaRest) : ''} ${s.badge || ''}</div>
+          <div class="car-title">${tHtml}</div>
+        </div>
+        <div class="car-dots">${slides.map((_, i) => `<button class="car-dot ${i === idx ? 'active' : ''}" data-i="${i}" aria-label="Slide ${i+1}"></button>`).join('')}</div>
+      </div>
+    </div>`;
+    const p = el.querySelector('.car-prev'), n = el.querySelector('.car-next');
+    if (p) p.onclick = () => { idx = (idx - 1 + slides.length) % slides.length; render(); };
+    if (n) n.onclick = () => { idx = (idx + 1) % slides.length; render(); };
+    el.querySelectorAll('.car-dot').forEach(d => { d.onclick = () => { idx = parseInt(d.dataset.i, 10); render(); }; });
+  }
+  function start() { stop(); if (slides.length > 1) timer = setInterval(() => { idx = (idx + 1) % slides.length; render(); }, intervalMs); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  el.onmouseenter = stop; el.onmouseleave = start;
+  render(); start();
+}
+
+// Render Home
+function renderHome() {
+  const s = state.site;
+  document.getElementById('heroKicker').textContent = s.kicker || '';
+  document.getElementById('heroTitle').textContent = s.headline || s.labFull;
+  document.getElementById('heroDesc').textContent = s.welcomeText || '';
+  document.getElementById('newsTitle').textContent = s.newsTitle || 'News & Openings';
+  document.getElementById('newsList').innerHTML = (s.newsItems || []).map(x => `<li>${esc(x)}</li>`).join('');
+
+  const tracks = s.researchTracks || [];
+  document.getElementById('homePillars').innerHTML = tracks.map((tr, i) => `
+    <div class="pillar-card" data-idx="${i}">
+      <span class="pillar-num">${esc(tr.num)} · ${esc(tr.tag || '')}</span>
+      <h3 class="pillar-title">${esc(tr.homeTitle || tr.title)}</h3>
+      <p class="pillar-desc">${esc(tr.homeDesc || tr.detail)}</p>
+      <div class="pillar-more"><span>Explore →</span><span>${matchTrackPubs(tr).length} papers</span></div>
+    </div>`).join('');
+  document.querySelectorAll('#homePillars .pillar-card').forEach(c => {
+    c.onclick = () => {
+      location.hash = '#research';
+      setTimeout(() => openResearchModal(tracks[parseInt(c.dataset.idx, 10)]), 60);
+    };
+  });
+
+  // Recent Publications Carousel (top 4 newest)
+  const pubSlides = state.pubs.slice(0, 4).map(p => ({
+    img: p.image || '',
+    title: p.title,
+    url: p.doi ? `https://doi.org/${normDoi(p.doi)}` : '#publications',
+    metaAccent: p.journal || String(p.year),
+    metaRest: String(p.year || ''),
+    badge: getMetricBadge(p.journal),
+    authorsHtml: boldPi(p.authors || '')
+  }));
+  mountCarousel('homePubCarousel', pubSlides, 5200);
+
+  // Latest Media Carousel (top 4 with thumbnails)
+  const mediaSlides = state.media.filter(m => m.image).slice(0, 4).map(m => ({
+    img: m.image,
+    title: m.title,
+    url: (m.links && m.links[0] && m.links[0].url) ? m.links[0].url : '#media',
+    metaAccent: m.display_date || String(m.year),
+    metaRest: m.outlet || '',
+    badge: m.tag ? `<span class="badge badge-dark">${esc(m.tag)}</span>` : ''
+  }));
+  mountCarousel('homeMediaCarousel', mediaSlides, 5600);
+}
+
+// Render Research + Detail Modal
+function openResearchModal(tr) {
+  const matched = matchTrackPubs(tr);
+  openModal(`
+    <div class="r-num">${esc(tr.num)} · ${esc(tr.tag || '')}</div>
+    <h2 style="font-size:24px;font-weight:900;margin-bottom:12px;padding-right:36px;">${esc(tr.title)}</h2>
+    <p style="font-size:14.8px;color:var(--ink-muted);line-height:1.7;padding-bottom:18px;border-bottom:1.5px solid var(--border);margin-bottom:18px;">${esc(tr.detail)}</p>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;">
+      <h4 style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:0.06em;">Related Publications (${matched.length})</h4>
+      <a class="cta-link" href="#publications" onclick="closeOverlays(false)">View all →</a>
+    </div>
+    <div class="rep-list">${matched.slice(0, 8).map(p => `
+      <article class="rep-card">
+        <div class="pub-title">${p.doi ? `<a href="https://doi.org/${esc(normDoi(p.doi))}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</div>
+        <div class="pub-authors">${boldPi(p.authors || '')}</div>
+        <div class="pub-venue">
+          <strong><em>${esc(p.journal || '')}</em></strong>${p.volume_pages ? ', ' + esc(p.volume_pages) : ''} (${esc(p.year)})
+          ${getMetricBadge(p.journal)}
+          ${p.doi ? `<a class="doi-link" href="https://doi.org/${esc(normDoi(p.doi))}" target="_blank" rel="noopener">DOI ↗</a>` : ''}
+        </div>
+      </article>`).join('') || '<div class="empty">No linked publications yet.</div>'}</div>
+  `);
+}
+
+function renderResearch() {
+  const tracks = state.site.researchTracks || [];
+  document.getElementById('kpiTracks').textContent = tracks.length;
+  document.getElementById('researchGrid').innerHTML = tracks.map((tr, idx) => {
+    const cnt = matchTrackPubs(tr).length;
+    return `<article class="r-card" data-idx="${idx}">
+      <span class="r-num">${esc(tr.num)} · ${esc(tr.tag || '')}</span>
+      <h3 class="r-title">${esc(tr.title)}</h3>
+      <p class="r-desc">${esc(tr.detail)}</p>
+      <div class="r-link"><span>View related publications →</span><span class="badge">${cnt} papers</span></div>
+    </article>`;
+  }).join('');
+  document.querySelectorAll('#researchGrid .r-card').forEach(c => {
+    c.onclick = () => openResearchModal(tracks[parseInt(c.dataset.idx, 10)]);
+  });
+}
+
+// Render Members
+function renderMembers() {
+  const data = state.members;
+  const pi = data.pi;
+  const firstCnt = state.pubs.filter(p => isPiFirstAuthor(p.authors)).length;
+  document.getElementById('kpiPiPubs').textContent = state.pubs.length;
+  document.getElementById('kpiPiFirst').textContent = firstCnt;
+
+  let html = '';
+  if (pi) {
+    html += `<section class="pi-card">
+      ${pi.photo ? `<img class="pi-photo" src="${esc(pi.photo)}" alt="${esc(pi.name)}">` : ''}
+      <div class="pi-info">
+        <div class="pi-role">${esc(pi.role || 'Principal Investigator')}</div>
+        <h2 class="pi-name">${esc(pi.name)}</h2>
+        <p class="pi-pos">${esc(pi.title)} · ${esc(pi.affiliation)}</p>
+        ${pi.researchFocus ? `<p class="pi-focus"><strong>Research Focus:</strong> ${esc(pi.researchFocus)}</p>` : ''}
+        <div class="pi-links">
+          ${pi.email ? `<a class="chip-link" href="mailto:${esc(pi.email)}">✉ ${esc(pi.email)}</a>` : ''}
+          ${pi.scholarUrl ? `<a class="chip-link" href="${esc(pi.scholarUrl)}" target="_blank" rel="noopener">Google Scholar ↗</a>` : ''}
+          ${pi.orcidUrl ? `<a class="chip-link" href="${esc(pi.orcidUrl)}" target="_blank" rel="noopener">ORCID ↗</a>` : ''}
+          <button class="chip-link" type="button" onclick="location.hash='#publications'">Publications (${state.pubs.length}) →</button>
+        </div>
+        <div class="pi-cols">
+          ${(pi.education && pi.education.length) ? `<div class="pi-col"><h4>Education</h4><ul>${pi.education.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
+          ${(pi.experience && pi.experience.length) ? `<div class="pi-col"><h4>Experience</h4><ul>${pi.experience.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
+          ${(pi.awards && pi.awards.length) ? `<div class="pi-col"><h4>Honors &amp; Awards</h4><ul>${pi.awards.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
+          ${(pi.conferences && pi.conferences.length) ? `<div class="pi-col"><h4>Selected Conferences</h4><ul>${pi.conferences.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  const members = data.members || [];
+  if (members.length) {
+    html += `<div class="year-heading"><h2>Researchers</h2><span class="year-count">${members.length}</span><div class="year-line"></div></div>
+      <div class="member-grid">${members.map((m, idx) => `
+        <article class="member-card" data-idx="${idx}">
+          ${m.photo ? `<div class="member-photo-wrap"><img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">${m.role ? `<span class="role-badge">${esc(m.role)}</span>` : ''}</div>` : ''}
+          <div class="member-body">
+            <h3 class="member-name">${esc(m.name)}</h3>
+            <div class="member-degree">${esc(m.degree || m.category || '')}</div>
+            <p class="member-interest">${esc(m.researchInterest || '')}</p>
+            ${m.email ? `<div style="font-size:12px;color:var(--ink-subtle);">${esc(m.email)}</div>` : ''}
+            <div class="member-more">View profile →</div>
+          </div>
+        </article>`).join('')}</div>`;
+  }
+
+  if (data.recruitingNote) {
+    html += `<div class="recruit-banner">
+      <div>
+        <strong style="font-size:15px;display:block;margin-bottom:3px;">Open Positions — Researchers</strong>
+        <p>${esc(data.recruitingNote)}</p>
+      </div>
+      <a class="chip-link" href="#contact">Contact &amp; Join Us →</a>
+    </div>`;
+  }
+
+  const c = document.getElementById('membersContainer');
+  c.innerHTML = html;
+  c.querySelectorAll('.member-card').forEach(card => {
+    card.onclick = () => {
+      const m = members[parseInt(card.dataset.idx, 10)];
+      const nm = (m.name || '').toLowerCase().trim();
+      const mPubs = state.pubs.filter(p => (p.authors || '').toLowerCase().includes(nm));
+      openModal(`
+        <div style="display:flex;gap:18px;align-items:center;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border);">
+          ${m.photo ? `<img src="${esc(m.photo)}" style="width:96px;height:114px;object-fit:contain;border:1px solid var(--border);border-radius:8px;">` : ''}
+          <div>
+            <div class="pi-role">${esc(m.degree || m.category || '')}</div>
+            <h2 style="font-size:22px;font-weight:900;">${esc(m.name)}</h2>
+            ${m.email ? `<div style="font-size:13px;color:var(--ink-muted);margin-top:4px;">${esc(m.email)}</div>` : ''}
+          </div>
+        </div>
+        ${m.researchInterest ? `<div class="modal-sec"><h4>Research Interest</h4><p style="font-size:14px;color:var(--ink-muted);">${esc(m.researchInterest)}</p></div>` : ''}
+        ${mPubs.length ? `<div class="modal-sec"><h4>Publications (${mPubs.length})</h4><div class="rep-list">${mPubs.map(p => `<div class="rep-card"><div class="pub-title">${esc(p.title)}</div><div class="pub-venue"><strong><em>${esc(p.journal)}</em></strong> (${esc(p.year)})</div></div>`).join('')}</div></div>` : ''}
+      `);
+    };
+  });
+}
+
+// Render Publications
+let activePubYr = 'All';
+function renderPubCard(p, num, isSelected) {
+  const doi = normDoi(p.doi);
+  const doiLink = doi ? `<a class="doi-link" href="https://doi.org/${esc(doi)}" target="_blank" rel="noopener">DOI ↗</a>` : '';
+  const vp = p.volume_pages ? `, ${esc(p.volume_pages)}` : '';
+  return `<article class="pub-card ${isSelected ? 'is-selected' : ''}">
+    ${p.image ? `<div class="pub-thumb" data-src="${esc(p.image)}" data-cap="${esc(p.title)}"><img src="${esc(p.image)}" loading="lazy"></div>` : ''}
+    <div class="pub-body">
+      <div class="pub-title">${num ? `[${num}] ` : ''}${doi ? `<a href="https://doi.org/${esc(doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</div>
+      <div class="pub-authors">${boldPi(p.authors || '')}</div>
+      <div class="pub-venue">
+        <span><strong><em>${esc(p.journal || '')}</em></strong>${vp} (${esc(p.year)})</span>
+        ${getMetricBadge(p.journal)}
+        ${doiLink}
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderPubs() {
+  const selectedDois = new Set((state.site.selectedPublicationDois || []).map(normDoi));
+  const selectedPubs = state.pubs.filter(p => p.selected || selectedDois.has(normDoi(p.doi)));
+  const selWrap = document.getElementById('selectedPubsWrap');
+  selWrap.innerHTML = selectedPubs.length
+    ? `<div class="selected-box"><h3>Selected Publications</h3><div class="pub-list">${selectedPubs.map(p => renderPubCard(p, null, true)).join('')}</div></div>`
+    : '';
+
+  const years = [...new Set(state.pubs.map(p => String(p.year || '')))].filter(Boolean).sort((a, b) => Number(b) - Number(a));
+  const tEl = document.getElementById('pubTabs');
+  tEl.innerHTML = ['All', ...years].map(y => `<button class="tab-btn ${y === activePubYr ? 'active' : ''}" data-y="${esc(y)}">${esc(y)}</button>`).join('');
+  tEl.querySelectorAll('.tab-btn').forEach(b => { b.onclick = () => { activePubYr = b.dataset.y; renderPubs(); }; });
+
+  const q = document.getElementById('pubSearch').value.trim().toLowerCase();
+  const filtered = state.pubs.filter(p => {
+    if (activePubYr !== 'All' && String(p.year) !== activePubYr) return false;
+    return !q || `${p.title} ${p.authors} ${p.journal} ${p.year} ${p.doi}`.toLowerCase().includes(q);
+  });
+
+  document.getElementById('pubCount').textContent = `Showing ${filtered.length} of ${state.pubs.length} publications`;
+  if (!filtered.length) {
+    document.getElementById('pubContainer').innerHTML = '<div class="empty">No matching publications found.</div>';
+    return;
+  }
+
+  const pubIdx = new Map();
+  let n = state.pubs.length;
+  state.pubs.forEach(p => pubIdx.set(p, n--));
+
+  const groups = new Map();
+  filtered.forEach(p => {
+    const y = String(p.year || 'Other');
+    if (!groups.has(y)) groups.set(y, []);
+    groups.get(y).push(p);
+  });
+
+  let html = '';
+  for (const [yr, list] of groups.entries()) {
+    html += `<div class="year-heading"><h2>${esc(yr)}</h2><span class="year-count">${list.length}</span><div class="year-line"></div></div><div class="pub-list">`;
+    list.forEach(p => { html += renderPubCard(p, pubIdx.get(p), false); });
+    html += '</div>';
+  }
+  const c = document.getElementById('pubContainer');
+  c.innerHTML = html;
+  c.querySelectorAll('.pub-thumb').forEach(el => {
+    el.onclick = () => {
+      document.getElementById('lbImg').src = el.dataset.src;
+      document.getElementById('lbCap').textContent = el.dataset.cap;
+      document.getElementById('lbBackdrop').classList.add('open');
+      pushOverlayState();
+    };
+  });
+}
+document.getElementById('pubSearch').oninput = renderPubs;
+
+// Render Media
+let activeMediaYr = 'All';
+function renderMedia() {
+  const years = [...new Set(state.media.map(m => String(m.year || '')))].filter(Boolean).sort((a, b) => Number(b) - Number(a));
+  const tEl = document.getElementById('mediaTabs');
+  tEl.innerHTML = ['All', ...years].map(y => `<button class="tab-btn ${y === activeMediaYr ? 'active' : ''}" data-y="${esc(y)}">${esc(y)}</button>`).join('');
+  tEl.querySelectorAll('.tab-btn').forEach(b => { b.onclick = () => { activeMediaYr = b.dataset.y; renderMedia(); }; });
+
+  const q = document.getElementById('mediaSearch').value.trim().toLowerCase();
+  const filtered = state.media.filter(m => {
+    if (activeMediaYr !== 'All' && String(m.year) !== activeMediaYr) return false;
+    return !q || `${m.title} ${m.outlet} ${m.tag} ${m.display_date} ${m.year}`.toLowerCase().includes(q);
+  });
+  if (!filtered.length) {
+    document.getElementById('mediaContainer').innerHTML = '<div class="empty">No matching press articles found.</div>';
+    return;
+  }
+
+  const byYr = new Map();
+  filtered.forEach(m => {
+    const y = String(m.year || 'Other');
+    if (!byYr.has(y)) byYr.set(y, []);
+    byYr.get(y).push(m);
+  });
+
+  let html = '';
+  for (const [yr, list] of byYr.entries()) {
+    html += `<div class="year-heading"><h2>${esc(yr)}</h2><span class="year-count">${list.length}</span><div class="year-line"></div></div><div class="media-grid">`;
+    list.forEach(m => {
+      const primaryUrl = (m.links && m.links[0] && m.links[0].url) ? m.links[0].url : '';
+      const imgHtml = m.image
+        ? `<div class="media-thumb">${primaryUrl ? `<a href="${esc(primaryUrl)}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;"><img src="${esc(m.image)}" alt="${esc(m.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.media-thumb').style.display='none'"></a>` : `<img src="${esc(m.image)}" alt="${esc(m.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.media-thumb').style.display='none'">`}</div>`
+        : '';
+      html += `<article class="media-card">
+        ${imgHtml}
+        <div class="media-body">
+          <div class="media-meta">
+            <span class="media-date">[${esc(m.display_date || m.year)}]</span>
+            <span>${esc(m.outlet || '')}</span>
+            ${m.tag ? `<span class="badge badge-dark">${esc(m.tag)}</span>` : ''}
+          </div>
+          <h3 class="media-title">${esc(m.title)}</h3>
+          <div class="media-links">
+            ${(m.links || []).filter(l => l.url).map(l => `<a class="article-pill" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || 'Article')} ↗</a>`).join('')}
+          </div>
+        </div>
+      </article>`;
+    });
+    html += '</div>';
+  }
+  document.getElementById('mediaContainer').innerHTML = html;
+}
+document.getElementById('mediaSearch').oninput = renderMedia;
+
+// Render Contact
+function renderContact() {
+  const c = state.site.contact || {};
+  const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(c.mapQuery || 'Kyung Hee University Global Campus')}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+  document.getElementById('contactGrid').innerHTML = `
+    <div class="contact-card">
+      <h3>${esc(c.heading || 'Contact & Join Us')}</h3>
+      <p>${esc(c.recruitingText || '')}</p>
+      <ul class="contact-list">
+        <li><strong>Laboratory</strong><span>${esc(c.affiliation || 'ABC LAB — Kyung Hee University')}</span></li>
+        ${c.address ? `<li><strong>Address</strong><span>${esc(c.address)}</span></li>` : ''}
+        <li><strong>Email</strong><span><a href="mailto:${esc(c.email)}" style="color:#111;font-weight:700;">${esc(c.email)}</a></span></li>
+        <li><strong>Scholar</strong><span><a href="${esc(state.site.scholarUrl)}" target="_blank" rel="noopener" style="color:#111;font-weight:700;">Google Scholar Profile ↗</a></span></li>
+      </ul>
+    </div>
+    <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${mapUrl}"></iframe>
+  `;
+}
+
+// Boot: Load all JSON data files in parallel
+const bust = '?_=' + Date.now();
+Promise.all([
+  fetch('data/site.json' + bust).then(r => r.json()),
+  fetch('data/members.json' + bust).then(r => r.json()),
+  fetch('data/publications.json' + bust).then(r => r.json()),
+  fetch('data/media.json' + bust).then(r => r.json()),
+  fetch('data/journal_metrics.json' + bust).then(r => r.json()),
+]).then(([site, members, pubs, media, metrics]) => {
+  state.site = site;
+  state.members = members;
+  state.pubs = (pubs || []).filter(p => !p.hidden);
+  state.media = (media || []).filter(m => !m.hidden);
+  state.metrics = metrics || {};
+  state.metricsLc = {};
+  Object.entries(state.metrics).forEach(([k, v]) => { state.metricsLc[k.toLowerCase()] = v; });
+
+  // KPIs
+  document.getElementById('kpiPubTotal').textContent = state.pubs.length;
+  document.getElementById('kpiPubFirst').textContent = state.pubs.filter(p => isPiFirstAuthor(p.authors)).length;
+  document.getElementById('kpiPubQ1').textContent = state.pubs.filter(p => {
+    const m = state.metricsLc[String(p.journal || '').trim().toLowerCase()];
+    return m && (m.jcr || '').includes('Q1');
+  }).length;
+  document.getElementById('kpiPubLatest').textContent = state.pubs[0] ? state.pubs[0].year : '—';
+  document.getElementById('kpiMediaTotal').textContent = state.media.length;
+  document.getElementById('kpiMediaLatest').textContent = state.media[0] ? state.media[0].year : '—';
+
+  renderHome();
+  renderResearch();
+  renderMembers();
+  renderPubs();
+  renderMedia();
+  renderContact();
+}).catch(err => {
+  console.error(err);
+  document.getElementById('pubContainer').innerHTML = '<div class="empty">Failed to load data. Please refresh.</div>';
+});
+</script>
 </body>
 </html>

@@ -36,9 +36,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/publications.json docs/index.html data/media.json docs/media.html
+          git add data/ docs/data/ docs/publications.html docs/media.html
           if ! git diff --cached --quiet; then
-            git commit -m "chore: auto-update publications and media feeds"
+            git commit -m "chore: auto-update ABC LAB publications and media feeds"
             git push
           else
             echo "No feed changes."

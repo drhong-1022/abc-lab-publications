@@ -1,0 +1,70 @@
+{
+  "labShort": "ABC LAB",
+  "labFull": "Advanced Battery Chemistry Laboratory",
+  "institution": "Kyung Hee University",
+  "kicker": "Advanced Battery Chemistry Laboratory · Kyung Hee University",
+  "headline": "Metal-Chalcogen Chemistry & Beyond Conventional Redox",
+  "welcomeTitle": "Welcome to ABC LAB",
+  "welcomeText": "The Advanced Battery Chemistry Laboratory (ABC LAB) at Kyung Hee University focuses on fundamental reaction mechanisms, chemical bonding, catalysis, and coordination chemistry to discover new redox reactions and redesign battery operating chemistry. Centered on Metal-Chalcogen Chemistry, our research goes beyond conventional redox limits to build next-generation energy storage systems.",
+  "newsTitle": "News & Openings",
+  "newsItems": [
+    "Welcome to the new ABC LAB website!",
+    "We are recruiting motivated graduate students (M.S. / Ph.D.) and undergraduate researchers interested in battery chemistry and electrochemistry. Feel free to reach out via the Contact page."
+  ],
+  "scholarUrl": "https://scholar.google.com/citations?user=u9vgs_wAAAAJ&hl=ko",
+  "orcidUrl": "https://orcid.org/0000-0002-3291-4013",
+  "selectedPublicationDois": [
+    "10.1002/aenm.202300636",
+    "10.1002/adfm.202415619"
+  ],
+  "researchTracks": [
+    {
+      "id": "solid-state-conversion",
+      "num": "01",
+      "tag": "SOLID-STATE CONVERSION",
+      "homeTitle": "Solid-State Conversion Chemistry",
+      "homeDesc": "Solid-solid conversion reactions for high-energy (all-solid-state) Metal-Chalcogen batteries.",
+      "title": "Solid-State Conversion Chemistry",
+      "detail": "Solid-solid conversion reactions for shuttle-free, long-lasting Metal (Li, Na, K, Zn, Al, etc.)-Chalcogen (S, Se, Te) batteries and high-energy, safe all-solid-state Metal-Chalcogen batteries (e.g., all-solid-state lithium-sulfur).",
+      "keywords": ["all-solid-state", "solid-state", "quasi-solid", "composite-polymer-electrolyte", "composite polymer electrolyte", "li–s", "li-s", "lithium–sulfur", "lithium-sulfur", "li–se", "li-se", "se/c", "in-situ polymerization", "organosulfur"]
+    },
+    {
+      "id": "high-valent-redox",
+      "num": "02",
+      "tag": "MULTI-ELECTRON & HALOGEN",
+      "homeTitle": "High-Valent & Multi-electron redox chemistry",
+      "homeDesc": "Chalcogen (Ch²⁻ ⇄ Ch⁰ ⇄ Chⁿ⁺) and halogen (X⁻ ⇄ X⁰ ⇄ X⁺) redox for multi-electron chemistry.",
+      "title": "High-Valent Redox Chemistry",
+      "detail": "Chalcogen multi-valent redox (Ch²⁻ ⇄ Ch⁰ ⇄ Chⁿ⁺) and halogen-mediated reaction pathways (X⁻ ⇄ X⁰ ⇄ X⁺), bonding, and property control (e.g., LiCl, LiI mediators in S/Se/Te systems) for multi-electron conversion reactions.",
+      "keywords": ["te doping", "multiredox", "chemical bond", "iodine", "voltage hysteresis", "hysteretic", "redox", "halogen", "licl", "lii", "chalcogen", "cationic"]
+    },
+    {
+      "id": "dry-electrode",
+      "num": "03",
+      "tag": "SOLVENT-FREE MANUFACTURING",
+      "homeTitle": "Solvent-Free Dry-Electrode Process",
+      "homeDesc": "Eco-friendly, solvent-free dry-electrode manufacturing for high-loading, high-energy batteries.",
+      "title": "Solvent-Free Dry-Electrode Process",
+      "detail": "Solvent-free, sustainable dry-electrode architecture engineering for electro-chemo-mechanically robust, high-loading electrodes—unlocking practical commercialization of advanced battery chemistries with high-energy-density.",
+      "keywords": ["dry-process", "dry-electrode", "solvent-free", "high-loading", "high-areal"]
+    },
+    {
+      "id": "ai-multiscale",
+      "num": "04",
+      "tag": "AI & MULTISCALE MODELING",
+      "homeTitle": "AI-Driven Multiscale Modeling",
+      "homeDesc": "DFT, MLIP, MD, and multiphysics simulations for advanced battery chemistry design.",
+      "title": "AI-Driven Battery Chemistry & Multiscale Modeling",
+      "detail": "DFT-MLIP-MD-Multiphysics-based reaction mechanism elucidation, materials-chemistry engineering, and inverse design.",
+      "keywords": ["multiphysics", "electro-chemo-mechanical", "unified interplay", "voltage hysteresis", "kinetics", "dft", "mlip", "modeling", "inverse design"]
+    }
+  ],
+  "contact": {
+    "heading": "Contact & Join Us",
+    "recruitingText": "Prospective M.S., Ph.D., and undergraduate students interested in battery chemistry, electrochemistry, and multiscale modeling are welcome to reach out via email.",
+    "email": "opqr9681@khu.ac.kr",
+    "affiliation": "ABC LAB — Advanced Battery Chemistry Laboratory, Kyung Hee University",
+    "address": "1732 Deogyeong-daero, Giheung-gu, Yongin-si, Gyeonggi-do 17104, Republic of Korea",
+    "mapQuery": "Kyung Hee University Global Campus, 1732 Deogyeong-daero, Yongin-si"
+  }
+}

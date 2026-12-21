@@ -11,6 +11,7 @@ import email.utils
 import html
 import json
 import re
+import shutil
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -404,6 +405,10 @@ def main():
 
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
     OUT_HTML.write_text(render_html(items), encoding="utf-8")
+    docs_data = ROOT / "docs" / "data"
+    docs_data.mkdir(parents=True, exist_ok=True)
+    for jf in (ROOT / "data").glob("*.json"):
+        shutil.copy2(jf, docs_data / jf.name)
     print(f"Rendered {len(items)} media items ({added} new) -> {OUT_HTML}")
 
 

@@ -1,0 +1,35 @@
+{
+  "pi": {
+    "name": "Tae Hwa Hong",
+    "role": "Principal Investigator",
+    "title": "Principal Investigator, ABC LAB (Advanced Battery Chemistry Laboratory)",
+    "affiliation": "Kyung Hee University",
+    "researchFocus": "Chalcogen Cathode, Solid-State Conversion, Halogen & Multiscale Battery Chemistry",
+    "email": "opqr9681@khu.ac.kr",
+    "scholarUrl": "https://scholar.google.com/citations?user=u9vgs_wAAAAJ&hl=ko",
+    "orcidUrl": "https://orcid.org/0000-0002-3291-4013",
+    "photo": "img/pi_tae_hwa_hong.jpg",
+    "education": [
+      "[2025. 03 ~ Present] Ph.D. Candidate, Department of Convergent Biotechnology and Advanced Materials Science, Kyung Hee University",
+      "[2023. 03 ~ 2025. 02] M.S., Graduate School of Biotechnology, Kyung Hee University",
+      "[2019. 03 ~ 2023. 02] B.S., Department of Plant & Environmental New Resources / Advanced Materials for Information & Electronics, Kyung Hee University"
+    ],
+    "experience": [],
+    "awards": [
+      "[2026. 07] KOSAF Presidential Science Scholarship (for Ph.D. course)",
+      "[2026. 05] Excellent award for Oral presentation in KJES 2026 Spring",
+      "[2025. 09] NRF Ph.D. fellowship (2025 ~ 2026)",
+      "[2025. 02] Outstanding master's thesis award",
+      "[2024. 10] Encouragement prize for Poster presentation in AMSM 2024",
+      "[2022. 12] Academic Award for Undergraduate Student"
+    ],
+    "conferences": [
+      "[2026. 11] Korean Journal of Electrochemical Society 2026 Fall, Oral presentation: Breaking electrochemical-inertia for fast-charging solid-state lithium-sulfur batteries",
+      "[2026. 04] Korean Journal of Electrochemical Society 2026 Spring, Oral presentation: Te-based cathode for unlocking reversible Te cationic redox",
+      "[2026. 03] ACS 2026 Spring, Poster: A Hydrospongel Electrolyte for Long-lasting Aqueous Zinc Batteries",
+      "[2024. 10] AMSM 2024, Poster: High-performance all-solid-state Li–Se batteries enabled by the coupling of Se/C cathode and composite-polymer-electrolyte"
+    ]
+  },
+  "recruitingNote": "We are currently recruiting motivated M.S., Ph.D., and undergraduate researchers.",
+  "members": []
+}
